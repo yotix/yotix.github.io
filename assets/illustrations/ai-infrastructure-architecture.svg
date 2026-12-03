@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" role="img" aria-labelledby="ai-t ai-d" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace">
+  <title id="ai-t">AI infrastructure, reliability and cost</title>
+  <desc id="ai-d">A local inference cluster on a DGX Spark with an autoscale dial, an API layer of proxies and MCP servers, and agents holding 200k-token context, with no round trip to the cloud per call.</desc>
+  <g fill="none" stroke="#101214" stroke-width="2">
+    <text x="48" y="56" font-size="15" fill="#55585B" stroke="none" letter-spacing="1.5">LOCAL STACK</text>
+
+    <!-- inference cluster + autoscale (DGX Spark) -->
+    <rect x="48" y="84" width="280" height="216" fill="#FBF8F2"/>
+    <path d="M148 150 a40 40 0 0 1 80 0" fill="none" stroke="#101214"/>
+    <line x1="188" y1="150" x2="208" y2="120" stroke="#A94A28" stroke-width="2.5"/>
+    <circle cx="188" cy="150" r="5" fill="#A94A28" stroke="none"/>
+    <text x="188" y="172" font-size="13" fill="#55585B" stroke="none" text-anchor="middle">autoscale</text>
+    <rect x="80" y="198" width="216" height="54" fill="#FBF8F2"/>
+    <circle cx="112" cy="225" r="15" fill="none" stroke="#101214" stroke-width="1.5"/>
+    <g stroke="#101214" stroke-width="1.5">
+      <line x1="112" y1="225" x2="112" y2="212"/>
+      <line x1="112" y1="225" x2="123" y2="231"/>
+      <line x1="112" y1="225" x2="101" y2="231"/>
+    </g>
+    <g stroke="#DAD5CB" stroke-width="1.5">
+      <line x1="152" y1="214" x2="272" y2="214"/>
+      <line x1="152" y1="225" x2="272" y2="225"/>
+      <line x1="152" y1="236" x2="272" y2="236"/>
+    </g>
+    <circle cx="276" cy="210" r="3" fill="#A94A28" stroke="none"/>
+    <text x="188" y="272" font-size="15" fill="#101214" stroke="none" text-anchor="middle" font-weight="600">DGX Spark</text>
+    <text x="188" y="290" font-size="13" fill="#55585B" stroke="none" text-anchor="middle">vLLM + SGLang · quantised · speculative</text>
+
+    <!-- api layer -->
+    <rect x="404" y="84" width="220" height="216" fill="#FBF8F2"/>
+    <text x="428" y="124" font-size="14" fill="#55585B" stroke="none">API LAYER</text>
+    <g font-size="15" fill="#101214" stroke="none">
+      <text x="428" y="164">FastAPI proxy</text>
+      <text x="428" y="200">MCP servers</text>
+      <text x="428" y="236">token budgeting</text>
+      <text x="428" y="272">stall detection</text>
+    </g>
+    <line x1="428" y1="176" x2="600" y2="176" stroke="#DAD5CB"/>
+    <line x1="428" y1="212" x2="600" y2="212" stroke="#DAD5CB"/>
+    <line x1="428" y1="248" x2="600" y2="248" stroke="#DAD5CB"/>
+
+    <!-- agents -->
+    <rect x="690" y="84" width="262" height="216" fill="#FBF8F2"/>
+    <text x="714" y="124" font-size="14" fill="#55585B" stroke="none">AGENTS</text>
+    <text x="714" y="176" font-size="24" fill="#101214" stroke="none" font-weight="600">200k</text>
+    <text x="714" y="200" font-size="14" fill="#55585B" stroke="none">token context, per agent</text>
+    <g stroke="#101214" stroke-width="2">
+      <rect x="714" y="224" width="60" height="40"/>
+      <rect x="790" y="224" width="60" height="40"/>
+      <rect x="866" y="224" width="60" height="40"/>
+    </g>
+    <text x="845" y="290" font-size="14" fill="#55585B" stroke="none" text-anchor="middle">several, at once</text>
+
+    <!-- flow arrows -->
+    <g stroke="#2E4A52" stroke-width="1.5">
+      <line x1="328" y1="192" x2="404" y2="192"/><path d="M404 192 l-11 -6 M404 192 l-11 6"/>
+      <line x1="624" y1="192" x2="690" y2="192"/><path d="M690 192 l-11 -6 M690 192 l-11 6"/>
+    </g>
+
+    <!-- no cloud round trip -->
+    <line x1="48" y1="360" x2="952" y2="360" stroke="#DAD5CB"/>
+    <g>
+      <path d="M100 456 a14 14 0 0 1 4 -28 a18 18 0 0 1 34 -3 a13 13 0 0 1 6 31 z" fill="none" stroke="#101214"/>
+      <circle cx="124" cy="440" r="38" fill="none" stroke="#A94A28" stroke-width="2.5"/>
+      <line x1="97" y1="467" x2="151" y2="413" stroke="#A94A28" stroke-width="2.5"/>
+    </g>
+    <text x="180" y="428" font-size="18" fill="#101214" stroke="none" font-weight="600">no cloud round trip per call</text>
+    <text x="180" y="452" font-size="15" fill="#55585B" stroke="none">the box pays once; a coding agent leans on it all day</text>
+  </g>
+</svg>

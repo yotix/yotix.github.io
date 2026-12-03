@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yogesh Bhardwaj – CV</title>
+<style>
+  /* Inter Tight (site face, from repo fonts/) */
+  @font-face { font-family:'Inter Tight'; font-style:normal; font-weight:400; font-display:block; src:url("../fonts/inter-tight-400-latin.woff2") format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+  @font-face { font-family:'Inter Tight'; font-style:normal; font-weight:400; font-display:block; src:url("../fonts/inter-tight-400-latin-ext.woff2") format('woff2'); unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C67,U+A720-A7FF; }
+  @font-face { font-family:'Inter Tight'; font-style:normal; font-weight:500; font-display:block; src:url("../fonts/inter-tight-500-latin.woff2") format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+  @font-face { font-family:'Inter Tight'; font-style:normal; font-weight:500; font-display:block; src:url("../fonts/inter-tight-500-latin-ext.woff2") format('woff2'); unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C67,U+A720-A7FF; }
+  @font-face { font-family:'Inter Tight'; font-style:normal; font-weight:600; font-display:block; src:url("../fonts/inter-tight-600-latin.woff2") format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+  @font-face { font-family:'Inter Tight'; font-style:normal; font-weight:600; font-display:block; src:url("../fonts/inter-tight-600-latin-ext.woff2") format('woff2'); unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C67,U+A720-A7FF; }
+  @font-face { font-family:'Inter Tight'; font-style:normal; font-weight:700; font-display:block; src:url("../fonts/inter-tight-700-latin.woff2") format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+  @font-face { font-family:'Inter Tight'; font-style:normal; font-weight:700; font-display:block; src:url("../fonts/inter-tight-700-latin-ext.woff2") format('woff2'); unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C67,U+A720-A7FF; }
+  @font-face { font-family:'Geist Mono'; font-style:normal; font-weight:400; font-display:block; src:url("../fonts/geist-mono-400-latin.woff2") format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+  @font-face { font-family:'Geist Mono'; font-style:normal; font-weight:500; font-display:block; src:url("../fonts/geist-mono-500-latin.woff2") format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+
+  :root {
+    --ink: #101214;
+    --inksoft: #55585B;
+    --hair: #DAD5CB;
+    --oxide: #A94A28;
+    --paper: #F4F1EA;
+    --sheet: #FBF8F2;
+    --serif: 'Iowan Old Style', Palatino, Georgia, 'Times New Roman', serif;
+    --sans: 'Inter Tight', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  @page { size: A4; margin: 14mm 16mm; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    font-family: var(--sans);
+    font-size: 10.5pt;
+    line-height: 1.42;
+    color: var(--ink);
+    background: var(--paper);
+    margin: 0;
+  }
+  .page { max-width: 210mm; margin: 0 auto; background: var(--sheet); padding: 14mm 16mm; }
+  @media print { body { background: #fff; } .page { max-width: none; padding: 0; background: #fff; } }
+  .cvh { border-bottom: 2px solid var(--ink); padding-bottom: 8px; margin-bottom: 12px; }
+  h1 { font-family: var(--serif); font-size: 19pt; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 3px; }
+  .title { color: var(--oxide); font-size: 11pt; font-weight: 500; margin: 0 0 4px; }
+  .contact { font-size: 9pt; margin: 0; color: var(--ink); }
+  .contact a { color: inherit; text-decoration: none; }
+  h2 {
+    font-size: 9.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em;
+    color: var(--oxide); border-bottom: 1px solid var(--hair); padding-bottom: 2px; margin: 13px 0 7px;
+  }
+  p { margin: 0 0 4px; }
+  .job { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin: 8px 0 2px; break-after: avoid; }
+  h3 { font-size: 10.5pt; font-weight: 700; margin: 0; }
+  .org { font-weight: 400; color: var(--ink); }
+  .loc { font-size: 9pt; color: var(--inksoft); margin: 0 0 2px; break-after: avoid; }
+  .dates { font-family: var(--mono); font-size: 8.5pt; color: var(--inksoft); white-space: nowrap; }
+  ul { margin: 3px 0 0; padding-left: 15px; }
+  li { margin: 0 0 2.5px; }
+  .skill { margin: 0 0 3px; }
+  .skill b { font-weight: 700; }
+  a { color: inherit; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="cvh">
+    <h1>Yogesh Bhardwaj</h1>
+    <p class="title">Platform Lead, Cloud and AI Infrastructure</p>
+    <p class="contact">
+      Berlin, Germany &middot;
+      <a href="mailto:yogesh.bhardwaj@hotmail.com">yogesh.bhardwaj@hotmail.com</a> &middot;
+      <a href="https://yog.uno">yog.uno</a> &middot;
+      <a href="https://github.com/yotix">github.com/yotix</a> &middot;
+      <a href="https://www.linkedin.com/in/yotix">linkedin.com/in/yotix</a>
+    </p>
+  </header>
+
+  <section>
+    <h2>Summary</h2>
+    <p>Platform lead with eleven years of shipping software, from frontend to infrastructure. Since 2022 I have led the cloud platform for distributed renewable energy sites in Germany at Inno2grid, a Schneider Electric company: telemetry, identity and control-plane systems in Go on AWS and Azure, serving over 10,000 edge gateways. Alongside that I run a self-hosted LLM inference stack and agent tooling. Looking for a platform lead or staff platform role in cloud and AI infrastructure.</p>
+  </section>
+
+  <section>
+    <h2>Skills</h2>
+    <p class="skill"><b>Languages:</b> Go, Python, JavaScript (React, Node.js), Swift, Kotlin</p>
+    <p class="skill"><b>Cloud and infrastructure:</b> AWS, Azure, Kubernetes, Docker, Nginx, Sentry, REST APIs, microservices, Git</p>
+    <p class="skill"><b>Databases and caching:</b> InfluxDB, PostgreSQL, Microsoft SQL Server, Redis</p>
+    <p class="skill"><b>AI infrastructure:</b> vLLM, SGLang, LLM serving and tuning, MCP servers, agent tooling, FastAPI</p>
+    <p class="skill"><b>Domains:</b> Edge-to-cloud services, Modbus device configuration, telemetry ingest, IAM, control planes, energy systems, deployment pipelines</p>
+    <!-- TODO(yogesh): Terraform? CI/CD tool? Add once confirmed. -->
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+
+    <div class="job"><h3>Cloud Lead <span class="org">&middot; Inno2grid GmbH (Schneider Electric)</span></h3><span class="dates">Jan 2022 &ndash; Present</span></div>
+    <p class="loc">Berlin, Germany</p>
+    <ul>
+      <li>Lead the cloud platform built by 30 engineers and serving over 10,000 edge gateways: telemetry ingest, shared IAM and a gateway control plane for distributed renewable energy sites in Germany, in Go on AWS and Azure, backed by Microsoft SQL Server and Redis caching.</li>
+      <li>Built the gateway-side counterpart service that communicates with the cloud and manages the configuration of energy hardware devices over Modbus.</li>
+      <li>Designed a single ingest stream, with telemetry history in InfluxDB, from which dashboards, exports and the regulator-facing report are derived, removing separate caches.</li>
+      <li>Replaced per-service tokens with one IAM layer, so a gateway onboarded once works at every site.</li>
+      <li>Built a control plane that gives each gateway an assignment, a time window and a stated reason, so field technicians can trace behaviour without reading code.</li>
+      <li>Delivered releases against fixed regulator-facing deadlines.</li>
+    </ul>
+
+    <div class="job"><h3>Senior Software Engineer <span class="org">&middot; Beets&amp;Roots</span></h3><span class="dates">Sep 2020 &ndash; Dec 2021</span></div>
+    <p class="loc">Berlin, Germany</p>
+    <ul>
+      <li>Rebuilt the production deployment pipeline, cutting deploy time from about 4 minutes to 3 seconds and removing downtime during active hours, so customers could keep ordering without interruption.</li>
+      <li>Implemented Sentry error monitoring across production, linked directly to Jira and alerting the responsible team members, so issues were caught and assigned before they disrupted operations.</li>
+      <li>Reworked the UI and its performance. Python, React, PostgreSQL, Redis, AWS, Nginx.</li>
+    </ul>
+
+    <div class="job"><h3>Frontend Developer <span class="org">&middot; Locus.sh (Cerebo)</span></h3><span class="dates">Sep 2019 &ndash; 2020</span></div>
+    <p class="loc">Berlin, Germany</p>
+    <ul>
+      <li>Developed the Motion Track module of Cerebo, a supply-operations dashboard, giving operations teams live fleet tracking and a view of the day&rsquo;s planned work. React, Python, AWS.</li>
+      <li>Designed a Gantt timeline of orders that sets planned tours against real-time execution, so deviations show up as they happen.</li>
+      <li>Created ELTCA, an API monitoring app that alerts engineering and customer support to outages before customers raise them.</li>
+      <!-- TODO(yogesh): Locus.sh end month in 2020. -->
+    </ul>
+
+    <div class="job"><h3>Lead Developer <span class="org">&middot; Asilverse, for 1 Hub Media Ltd (Partplay)</span></h3><span class="dates">Aug 2018 &ndash; Jul 2019</span></div>
+    <ul>
+      <li>Led the development team (10+ people) building a music learning platform across web, iOS and Android; built the web dashboard and server applications.</li>
+      <li>Improved sync in the iOS app from 0.01 s to 0.0002 s.</li>
+    </ul>
+
+    <div class="job"><h3>Senior Software Engineer <span class="org">&middot; Asilverse (Swapp)</span></h3><span class="dates">Dec 2017 &ndash; Aug 2018</span></div>
+    <ul>
+      <li>Designed the architecture of a university management system and built analytics relating student performance to attendance, teaching and activities. Python, React, Node.js, AWS.</li>
+    </ul>
+
+    <div class="job"><h3>Independent Software Engineer <span class="org">&middot; client projects</span></h3><span class="dates">May 2016 &ndash; Oct 2017</span></div>
+    <ul>
+      <li>Ticombo GmbH (2017): replaced manual event-data entry on a ticketing platform with an automated pipeline: scrapers that avoid IP blocks and an integrator that merges and verifies multiple sources. Python, Pandas, AWS.</li>
+      <li>Deloitte Digital (2017): built the frontend and backend of a web tool for modelling revenue, cost and investment cases for Merck, and proposed the path from a monolith to microservices. Python, Node.js, AWS.</li>
+      <li>Matt3r (2016): automated the design workflow and marketplace inventory updates for Amazon and Flipkart, reducing a day&rsquo;s task to a few hours. Python, JavaScript, OpenCV.</li>
+    </ul>
+
+    <div class="job"><h3>Software Engineer <span class="org">&middot; Harrier Travels Ltd (Yurii)</span></h3><span class="dates">Aug 2015 &ndash; Apr 2016</span></div>
+    <ul>
+      <li>Prototyped and built UIs for a marketplace of local tours, led the development team and ran technical hiring.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Selected Projects</h2>
+    <div class="job"><h3>AI infrastructure <span class="org">&middot; independent</span></h3><span class="dates">2025 &ndash; 2026</span></div>
+    <ul>
+      <li>Run a self-hosted LLM inference stack on NVIDIA DGX Spark hardware with vLLM and SGLang, tuned for several concurrent coding agents at about 200k-token context.</li>
+      <li>Built a FastAPI proxy that translates Anthropic API calls to OpenAI-compatible backends, with token budgeting, tool-call deduplication and stream-stall detection.</li>
+      <li>Deploy MCP servers and agent harnesses with Docker Compose behind a private mesh VPN; building a Go backend and Swift iOS apps with local coding agents.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <div class="job"><h3>Bachelor&rsquo;s in Information Technology <span class="org">&middot; Guru Gobind Singh Indraprastha University, Delhi</span></h3><span class="dates">2015</span></div>
+  </section>
+
+  <section>
+    <h2>Languages</h2>
+    <p>English (fluent), German (A1)</p>
+  </section>
+</div>
+</body>
+</html>
