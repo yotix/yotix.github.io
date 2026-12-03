@@ -62,6 +62,7 @@ a:active { color: var(--oxide); }
 .spine { position: sticky; top: 0; align-self: start; min-height: 100vh; padding: 44px 0 32px; border-right: 1px solid var(--hair); }
 .spine-name { display: block; font-family: var(--serif); font-weight: 600; font-size: 21px; letter-spacing: -0.01em; line-height: 1.2; color: var(--ink); text-decoration: none; }
 .spine-role { margin: 8px 0 24px; font-family: var(--sans); font-size: 13.5px; color: var(--inksoft); max-width: 19ch; }
+.spine-open { display: block; margin-top: 10px; font-size: 12.5px; line-height: 1.45; }
 .spine-nav { display: flex; flex-direction: column; gap: 8px; padding-bottom: 24px; border-bottom: 1px solid var(--hair); }
 .spine-nav a { font-family: var(--sans); font-size: 13.5px; color: var(--inksoft); text-decoration: none; }
 .spine-nav a:hover { color: var(--ink); }
