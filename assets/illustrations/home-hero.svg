@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" role="img" aria-labelledby="hh-t hh-d" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace">
+  <title id="hh-t">Eleven years, from tools to platform</title>
+  <desc id="hh-d">A field of labelled tools, React, Node, Postgres, Svelte and TypeScript, drifts into a platform block of APIs, pipelines, dashboards, queues and workers, out to deployments, monitors and internal tools, on a scale bar from 2014 to 2026.</desc>
+  <g fill="none" stroke="#101214" stroke-width="2">
+    <!-- left: drifting field of tools -->
+    <g>
+      <rect x="52" y="84" width="96" height="40"/><text x="100" y="110" font-size="15" fill="#101214" stroke="none" text-anchor="middle">React</text>
+      <rect x="52" y="150" width="96" height="40"/><text x="100" y="176" font-size="15" fill="#101214" stroke="none" text-anchor="middle">Node</text>
+      <rect x="60" y="216" width="96" height="40"/><text x="108" y="242" font-size="15" fill="#101214" stroke="none" text-anchor="middle">Postgres</text>
+      <rect x="50" y="282" width="96" height="40"/><text x="98" y="308" font-size="15" fill="#101214" stroke="none" text-anchor="middle">Svelte</text>
+      <rect x="58" y="348" width="96" height="40"/><text x="106" y="374" font-size="15" fill="#101214" stroke="none" text-anchor="middle">TypeScript</text>
+    </g>
+    <!-- drift lines into the platform -->
+    <g stroke="#55585B" stroke-width="1.5">
+      <path d="M148 104 C 250 90, 300 150, 360 188"/>
+      <path d="M148 170 C 250 168, 300 186, 360 210"/>
+      <path d="M156 236 C 250 236, 300 222, 360 232"/>
+      <path d="M146 302 C 250 300, 300 256, 360 254"/>
+      <path d="M154 368 C 250 366, 300 290, 360 276"/>
+    </g>
+
+    <!-- centre: platform block -->
+    <rect x="360" y="120" width="280" height="240" fill="#FBF8F2"/>
+    <text x="384" y="156" font-size="15" fill="#55585B" stroke="none" letter-spacing="1.5">PLATFORM</text>
+    <g font-size="16" fill="#101214" stroke="none">
+      <text x="384" y="196">APIs</text>
+      <text x="384" y="232">pipelines</text>
+      <text x="384" y="268">dashboards</text>
+      <text x="384" y="304">queues</text>
+      <text x="384" y="340">workers</text>
+    </g>
+    <line x1="384" y1="208" x2="616" y2="208" stroke="#DAD5CB"/>
+    <line x1="384" y1="244" x2="616" y2="244" stroke="#DAD5CB"/>
+    <line x1="384" y1="280" x2="616" y2="280" stroke="#DAD5CB"/>
+    <line x1="384" y1="316" x2="616" y2="316" stroke="#DAD5CB"/>
+
+    <!-- out: outputs -->
+    <g stroke="#101214" stroke-width="2">
+      <rect x="720" y="150" width="180" height="44" fill="#A94A28" opacity="0.12"/><rect x="720" y="150" width="180" height="44"/>
+      <rect x="720" y="222" width="180" height="44"/>
+      <rect x="720" y="294" width="180" height="44"/>
+    </g>
+    <g font-size="15" fill="#101214" stroke="none" text-anchor="middle">
+      <text x="810" y="178">deployments</text>
+      <text x="810" y="250">monitors</text>
+      <text x="810" y="322">internal tools</text>
+    </g>
+    <g stroke="#55585B" stroke-width="1.5">
+      <line x1="640" y1="196" x2="720" y2="172"/>
+      <line x1="640" y1="236" x2="720" y2="244"/>
+      <line x1="640" y1="276" x2="720" y2="316"/>
+    </g>
+
+    <!-- scale bar -->
+    <line x1="52" y1="470" x2="948" y2="470" stroke="#101214" stroke-width="2"/>
+    <g stroke="#101214" stroke-width="2">
+      <line x1="52" y1="462" x2="52" y2="478"/>
+      <line x1="500" y1="462" x2="500" y2="478"/>
+      <line x1="948" y1="462" x2="948" y2="478"/>
+    </g>
+    <text x="52" y="504" font-size="15" fill="#55585B" stroke="none">2014</text>
+    <text x="948" y="504" font-size="15" fill="#55585B" stroke="none" text-anchor="end">2026</text>
+    <text x="500" y="504" font-size="15" fill="#A94A28" stroke="none" text-anchor="middle">built over eleven years, across 4+ companies</text>
+  </g>
+</svg>

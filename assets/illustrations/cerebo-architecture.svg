@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" role="img" aria-labelledby="ce-t ce-d" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace">
+  <title id="ce-t">Cerebo, three views on one screen</title>
+  <desc id="ce-d">One operator screen holds live fleet positions, a Gantt of planned tours against real-time execution with a slipped tour visible as shape, and the ELTCA API watch flagging an outage, so the planner stops keeping a second list.</desc>
+  <g fill="none" stroke="#101214" stroke-width="2">
+    <text x="48" y="56" font-size="15" fill="#55585B" stroke="none" letter-spacing="1.5">THE SCREEN</text>
+    <rect x="48" y="76" width="904" height="408" fill="#FBF8F2"/>
+
+    <!-- region 1: live fleet -->
+    <text x="76" y="112" font-size="14" fill="#55585B" stroke="none">live fleet</text>
+    <rect x="76" y="124" width="220" height="150"/>
+    <g stroke="#DAD5CB" stroke-width="1.5">
+      <line x1="76" y1="162" x2="296" y2="162"/><line x1="76" y1="200" x2="296" y2="200"/><line x1="76" y1="238" x2="296" y2="238"/>
+      <line x1="131" y1="124" x2="131" y2="274"/><line x1="186" y1="124" x2="186" y2="274"/><line x1="241" y1="124" x2="241" y2="274"/>
+    </g>
+    <circle cx="150" cy="150" r="5" fill="#2E4A52" stroke="none"/>
+    <circle cx="214" cy="214" r="5" fill="#2E4A52" stroke="none"/>
+    <circle cx="262" cy="176" r="5" fill="#2E4A52" stroke="none"/>
+    <path d="M150 150 L214 214" stroke="#2E4A52" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+    <!-- region 2: Gantt (planned vs now) -->
+    <text x="336" y="112" font-size="14" fill="#55585B" stroke="none">orders vs now</text>
+    <rect x="336" y="124" width="280" height="150"/>
+    <g stroke="#101214" stroke-width="2">
+      <rect x="356" y="140" width="150" height="16" fill="#101214" opacity="0.10"/>
+      <rect x="356" y="176" width="200" height="16" fill="#101214" opacity="0.10"/>
+      <rect x="356" y="212" width="120" height="16" fill="#101214" opacity="0.10"/>
+      <rect x="356" y="248" width="230" height="16" fill="#101214" opacity="0.10"/>
+    </g>
+    <!-- a slipped tour, offset in accent -->
+    <rect x="452" y="248" width="120" height="16" fill="#A94A28" opacity="0.20" stroke="#A94A28"/>
+    <text x="336" y="300" font-size="13" fill="#A94A28" stroke="none">a slipped tour reads as shape, not a timestamp</text>
+
+    <!-- region 3: ELTCA API watch -->
+    <text x="656" y="112" font-size="14" fill="#55585B" stroke="none">ELTCA · API watch</text>
+    <rect x="656" y="124" width="264" height="150"/>
+    <g stroke="#101214" stroke-width="2">
+      <line x1="676" y1="156" x2="900" y2="156"/>
+      <line x1="676" y1="192" x2="900" y2="192"/>
+      <line x1="676" y1="228" x2="900" y2="228"/>
+      <line x1="676" y1="252" x2="900" y2="252"/>
+    </g>
+    <circle cx="884" cy="192" r="8" fill="#A94A28" stroke="#A94A28"/>
+    <text x="656" y="300" font-size="13" fill="#55585B" stroke="none">an outage goes to dev + support together</text>
+
+    <!-- divider -->
+    <line x1="48" y1="336" x2="952" y2="336" stroke="#DAD5CB"/>
+    <text x="48" y="430" font-size="20" fill="#101214" stroke="none" font-weight="600">three views, one day</text>
+    <text x="48" y="458" font-size="15" fill="#55585B" stroke="none">planned, now, and what the customer was promised, without a second list</text>
+  </g>
+</svg>

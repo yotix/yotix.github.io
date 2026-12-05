@@ -6,3 +6,7 @@ charts-section.png
 hero-*.png
 tech-*.png
 *.png
+
+.hallmark
+design/
+*.md

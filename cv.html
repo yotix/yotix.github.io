@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yogesh Bhardwaj - CV</title>
+<style>
+  :root { --ink:#1a1a1a; --muted:#444; --accent:#1f3a5f; --rule:#444; }
+  * { box-sizing:border-box; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size:11pt; line-height:1.35; color:var(--ink); background:#fff; margin:0; }
+  main { max-width:190mm; margin:0 auto; padding:14mm 12mm; }
+  h1 { font-size:20pt; margin:0 0 2pt; }
+  .title { color:var(--accent); font-size:12pt; margin:0 0 3pt; }
+  .contact { font-size:10.5pt; margin:0; }
+  .contact a { color:inherit; }
+  h2 { font-size:11pt; text-transform:uppercase; color:var(--accent); border-bottom:1px solid var(--rule); padding-bottom:2pt; margin:13pt 0 5pt; }
+  p { margin:0 0 4pt; }
+  .job { display:flex; justify-content:space-between; align-items:baseline; gap:12pt; margin:8pt 0 2pt; break-after:avoid; }
+  h3 { font-size:11pt; margin:0; }
+  .org { font-weight:normal; }
+  .dates { color:var(--muted); white-space:nowrap; }
+  ul { margin:0 0 2pt; padding-left:16pt; }
+  li { margin-bottom:1.5pt; }
+  @media (max-width:600px) { .job { flex-direction:column; gap:0; } main { padding:8mm 5mm; } }
+  @page { size:A4; margin:19mm; }
+  @media print { main { max-width:none; padding:0; } a { text-decoration:none; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Yogesh Bhardwaj</h1>
+<p class="title">Platform Lead, Cloud and AI Infrastructure</p>
+<p class="contact">Berlin, Germany | <a href="mailto:yogesh.bhardwaj@hotmail.com">yogesh.bhardwaj@hotmail.com</a> | <a href="https://yog.uno">yog.uno</a> | <a href="https://github.com/yotix">github.com/yotix</a></p>
+</header>
+<section>
+<h2>Summary</h2>
+<p>Platform lead with eleven years of shipping software, from frontend to infrastructure. Since 2022 I have led the cloud platform for distributed renewable energy sites in Germany at Inno2grid, a Schneider Electric company: telemetry, identity and control-plane systems in Go on AWS and Azure, serving over 10,000 edge gateways. Alongside that I run a self-hosted LLM inference stack and agent tooling. Looking for a platform lead or staff platform role in cloud and AI infrastructure.</p>
+</section>
+<section>
+<h2>Skills</h2>
+<p class="skill"><strong>Languages:</strong> Go, Python, JavaScript (React, Node.js), Swift, Kotlin</p>
+<p class="skill"><strong>Cloud and infrastructure:</strong> AWS, Azure, Kubernetes, Docker, Nginx, Sentry, REST APIs, microservices, Git</p>
+<p class="skill"><strong>Databases and caching:</strong> InfluxDB, PostgreSQL, Microsoft SQL Server, Redis</p>
+<p class="skill"><strong>AI infrastructure:</strong> vLLM, SGLang, LLM serving and tuning, MCP servers, agent tooling, FastAPI</p>
+<p class="skill"><strong>Domains:</strong> Edge-to-cloud services, Modbus device configuration, telemetry ingest, IAM, control planes, energy systems, deployment pipelines</p>
+</section>
+<section>
+<h2>Experience</h2>
+<div class="job"><h3>Cloud Lead <span class="org">| Inno2grid GmbH (Schneider Electric), Berlin</span></h3><span class="dates">Jan 2022 – Present</span></div>
+<ul>
+  <li>Lead the cloud platform built by 30 engineers and serving over 10,000 edge gateways: telemetry ingest, shared IAM and a gateway control plane for distributed renewable energy sites in Germany, in Go on AWS and Azure, backed by Microsoft SQL Server and Redis caching.</li>
+  <li>Built the gateway-side counterpart service that communicates with the cloud and manages the configuration of energy hardware devices over Modbus.</li>
+  <li>Designed a single ingest stream, with telemetry history in InfluxDB, from which dashboards, exports and the regulator-facing report are derived, removing separate caches.</li>
+  <li>Replaced per-service tokens with one IAM layer, so a gateway onboarded once works at every site.</li>
+  <li>Built a control plane that gives each gateway an assignment, a time window and a stated reason, so field technicians can trace behaviour without reading code.</li>
+  <li>Delivered releases against fixed regulator-facing deadlines.</li>
+</ul>
+<div class="job"><h3>Senior Software Engineer <span class="org">| Beets&amp;Roots, Berlin</span></h3><span class="dates">Sep 2020 – Dec 2021</span></div>
+<ul>
+  <li>Rebuilt the production deployment pipeline, cutting deploy time from about 4 minutes to 3 seconds and removing downtime during active hours, so customers could keep ordering without interruption.</li>
+  <li>Implemented Sentry error monitoring across production, linked directly to Jira and alerting the responsible team members, so issues were caught and assigned before they disrupted operations.</li>
+  <li>Reworked the UI and its performance. Python, React, PostgreSQL, Redis, AWS, Nginx.</li>
+</ul>
+<div class="job"><h3>Frontend Developer <span class="org">| Locus.sh (Cerebo)</span></h3><span class="dates">Sep 2019 – 2020</span></div>
+<ul>
+  <li>Developed the Motion Track module of Cerebo, a supply-operations dashboard, giving operations teams live fleet tracking and a view of the day&#x27;s planned work. React, Python, AWS.</li>
+  <li>Designed a Gantt timeline of orders that sets planned tours against real-time execution, so deviations show up as they happen.</li>
+  <li>Created ELTCA, an API monitoring app that alerts engineering and customer support to outages before customers raise them.</li>
+</ul>
+<div class="job"><h3>Lead Developer <span class="org">| Asilverse, for 1 Hub Media Ltd (Partplay)</span></h3><span class="dates">Aug 2018 – Jul 2019</span></div>
+<ul>
+  <li>Led the development team (10+ people) building a music learning platform across web, iOS and Android; built the web dashboard and server applications.</li>
+  <li>Improved sync in the iOS app from 0.01 s to 0.0002 s.</li>
+</ul>
+<div class="job"><h3>Senior Software Engineer <span class="org">| Asilverse (Swapp)</span></h3><span class="dates">Dec 2017 – Aug 2018</span></div>
+<ul>
+  <li>Designed the architecture of a university management system and built analytics relating student performance to attendance, teaching and activities. Python, React, Node.js, AWS.</li>
+</ul>
+<div class="job"><h3>Independent Software Engineer <span class="org">| client projects</span></h3><span class="dates">May 2016 – Oct 2017</span></div>
+<ul>
+  <li>Ticombo GmbH (2017): replaced manual event-data entry on a ticketing platform with an automated pipeline: scrapers that avoid IP blocks and an integrator that merges and verifies multiple sources. Python, Pandas, AWS.</li>
+  <li>Deloitte Digital (2017): built the frontend and backend of a web tool for modelling revenue, cost and investment cases for Merck, and proposed the path from a monolith to microservices. Python, Node.js, AWS.</li>
+  <li>Matt3r (2016): automated the design workflow and marketplace inventory updates for Amazon and Flipkart, reducing a day&#x27;s task to a few hours. Python, JavaScript, OpenCV.</li>
+</ul>
+<div class="job"><h3>Software Engineer <span class="org">| Harrier Travels Ltd (Yurii)</span></h3><span class="dates">Aug 2015 – Apr 2016</span></div>
+<ul>
+  <li>Prototyped and built UIs for a marketplace of local tours, led the development team and ran technical hiring.</li>
+</ul>
+</section>
+<section>
+<h2>Selected Projects</h2>
+<div class="job"><h3>AI infrastructure <span class="org">| independent</span></h3><span class="dates">2025 – 2026</span></div>
+<ul>
+  <li>Run a self-hosted LLM inference stack on NVIDIA DGX Spark hardware with vLLM and SGLang, tuned for several concurrent coding agents at about 200k-token context.</li>
+  <li>Built a FastAPI proxy that translates Anthropic API calls to OpenAI-compatible backends, with token budgeting, tool-call deduplication and stream-stall detection.</li>
+  <li>Deploy MCP servers and agent harnesses with Docker Compose behind a private mesh VPN; building a Go backend and Swift iOS apps with local coding agents.</li>
+</ul>
+</section>
+<section>
+<h2>Education</h2>
+<div class="job"><h3>Bachelor&#x27;s in Information Technology <span class="org">| Guru Gobind Singh Indraprastha University, Delhi</span></h3><span class="dates">2015</span></div>
+</section>
+<section>
+<h2>Languages</h2>
+<p>English (fluent), German (A1)</p>
+</section>
+</main>
+</body>
+</html>

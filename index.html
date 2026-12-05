@@ -1,46 +1,573 @@
-<!DOCTYPE html>
-<html lang="en"><head>
+<!doctype html>
+<html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yogesh Bhardwaj, Cloud Lead, Berlin</title>
-<meta name="description" content="Yogesh Bhardwaj, Cloud Lead at Inno2grid, Berlin. Telemetry, IAM and control-plane backbones for renewable energy, and the interfaces that have to stay readable on top of them.">
+<title>Yogesh Bhardwaj, Platform Lead for Cloud and AI Infrastructure, Berlin</title>
+<meta name="description" content="Platform lead for cloud and AI infrastructure, Berlin. Eleven years of shipping: telemetry, identity and control-plane backbones for German energy, self-hosted LLM inference and agent tooling, and the interfaces on top.">
 <link rel="canonical" href="https://yog.uno/">
 <meta name="theme-color" content="#F4F1EA">
 <link rel="icon" href="favicon.ico">
 <link rel="manifest" href="manifest.json">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Yogesh Bhardwaj">
-<meta property="og:title" content="Yogesh Bhardwaj, Cloud Lead, Berlin">
-<meta property="og:description" content="Cloud Lead at Inno2grid, Berlin. Telemetry, IAM, real-time control planes for renewable energy, plus the interfaces on top.">
+<meta property="og:title" content="Yogesh Bhardwaj, Platform Lead for Cloud and AI Infrastructure, Berlin">
+<meta property="og:description" content="Platform lead for cloud and AI infrastructure, Berlin. Telemetry, IAM and control planes for renewable energy, self-hosted LLM inference, and the interfaces on top.">
 <meta property="og:url" content="https://yog.uno/">
-<meta property="og:image" content="https://yog.uno/logo512.png">
+<meta property="og:image" content="https://yog.uno/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Yogesh Bhardwaj, Cloud Lead, Berlin">
-<meta name="twitter:description" content="Cloud Lead at Inno2grid, Berlin. Telemetry, IAM, real-time control planes for renewable energy, plus the interfaces on top.">
-<meta name="twitter:image" content="https://yog.uno/logo512.png">
+<meta name="twitter:title" content="Yogesh Bhardwaj, Platform Lead for Cloud and AI Infrastructure, Berlin">
+<meta name="twitter:description" content="Platform lead for cloud and AI infrastructure, Berlin. Telemetry, IAM and control planes for renewable energy, self-hosted LLM inference, and the interfaces on top.">
+<meta name="twitter:image" content="https://yog.uno/assets/og.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Yogesh Bhardwaj","jobTitle":"Platform lead, cloud and AI infrastructure","image":"https://yog.uno/assets/hero/stool-cut.webp","address":{"@type":"PostalAddress","addressLocality":"Berlin","addressCountry":"DE"},"url":"https://yog.uno/","sameAs":["https://github.com/yotix","https://medium.com/@yogesh.bhardwaj","https://www.linkedin.com/in/yotix"]}</script>
+<link rel="preload" as="image" href="assets/hero/stool-cut.webp" type="image/webp">
 <link rel="stylesheet" href="css/site.css">
-<script>if(location.hash.charAt(0)==="#"&&location.hash.charAt(1)==="/"){location.replace(location.hash.slice(1)+location.search);}</script>
+<script>document.documentElement.classList.add("js");if(location.hash.charAt(0)==="#"&&location.hash.charAt(1)==="/"){location.replace(location.hash.slice(1)+location.search);}</script>
+<style>
+/* ── Home: one sticky stage, six chapters, 10,000 points ─────────────── */
+.bar.on-stage.is-solid { background: var(--paper); border-bottom-color: var(--hair); }
+.story { position: relative; height: 600svh; }
+.stage { position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: hidden;
+         background: radial-gradient(55% 65% at 70% 60%, #FCFAF5 0%, var(--paper) 70%); }
+#pc { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; display: block; }
+.photo { position: absolute; z-index: 2; left: 0; top: 0; width: 100px; height: auto; pointer-events: none;
+         filter: drop-shadow(0 12px 18px rgba(16,18,20,.07)); will-change: opacity; }
+.js .photo, .js .floor { opacity: 0; }
+/* Contact shadow so the stool sits on the paper instead of floating */
+.floor { position: absolute; z-index: 1; left: 0; top: 0; width: 100px; height: 30px; pointer-events: none; will-change: opacity;
+         background: radial-gradient(closest-side, rgba(16,18,20,.26), rgba(16,18,20,.10) 55%, rgba(16,18,20,0)); }
+/* A warm patch of light that follows the pointer: one composited layer, moved with transform only */
+.light { position: absolute; z-index: 0; left: 0; top: 0; width: 1100px; height: 1100px; margin: -550px 0 0 -550px; pointer-events: none;
+         background: radial-gradient(closest-side, rgba(255,251,242,.95), rgba(255,248,234,.55) 45%, rgba(255,248,234,0)); opacity: 0; transition: opacity 1.2s ease; will-change: transform; }
+.light.on { opacity: 1; }
+@media (hover: none), (prefers-reduced-motion: reduce) { .light { display: none; } }
+.intro-cap { position: absolute; z-index: 4; right: var(--gut); bottom: clamp(28px, 7svh, 72px); text-align: right; max-width: 30ch; margin: 0; opacity: 0; transition: opacity .8s ease; }
+.intro-cap b { font-weight: 400; color: var(--oxide); }
+.intro-cap.on { opacity: 1; }
+
+.ch { position: absolute; z-index: 4; left: var(--gut); bottom: clamp(32px, 10svh, 110px); width: min(41vw, 540px); margin: 0; will-change: transform, opacity; }
+.js .ch { opacity: 0; visibility: hidden; }
+.ch .idx { color: var(--oxide); margin: 0 0 14px; }
+.ch h2 { font: 600 clamp(40px, 5.2vw, 84px)/.92 var(--serif); letter-spacing: -.04em; margin: 0 0 26px; }
+.ch h2 a { color: inherit; text-decoration: none; transition: color .3s; }
+.ch h2 a:hover { color: var(--oxide); }
+.ch .metric { display: flex; align-items: baseline; gap: 16px; margin: 0 0 18px; padding: 16px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--hair); }
+.ch .metric b { font: 600 clamp(34px, 3.4vw, 52px)/1 var(--serif); letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ch .metric span { font-size: 14px; color: var(--inksoft); line-height: 1.35; }
+.ch p.d { color: var(--inksoft); margin: 0 0 16px; max-width: 46ch; line-height: 1.6; }
+.ch .role { margin: 0; display: flex; gap: 18px; align-items: baseline; flex-wrap: wrap; }
+.ch .role a { color: var(--oxide); text-decoration: none; }
+.ch .role a:hover { text-decoration: underline; }
+.ch .note { margin: 14px 0 0; color: var(--inksoft); }
+.ch .note i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--oxide); margin-right: 6px; }
+.ch0 { width: min(44vw, 600px); }
+.ch0 .lead { font: 600 clamp(36px, 4.3vw, 66px)/1.02 var(--serif); letter-spacing: -.03em; margin: 0 0 28px; }
+.ch0 .lead em { font-style: italic; font-weight: 500; }
+.ctas { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 34px; }
+.facts { list-style: none; margin: 0; padding: 18px 0 0; border-top: 1px solid var(--hair); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.facts b { display: block; font: 600 24px/1.05 var(--serif); letter-spacing: -.02em; margin-bottom: 4px; }
+.facts span { font-size: 13px; color: var(--inksoft); line-height: 1.35; display: block; }
+.js .up { transform: translateY(22px); transition: transform 1.1s var(--ease); }
+.js .ready .up { transform: none; }
+.d1 { transition-delay: .05s; } .d2 { transition-delay: .15s; } .d3 { transition-delay: .25s; } .d4 { transition-delay: .35s; }
+
+.rail { position: absolute; z-index: 5; right: var(--gut); top: 50%; transform: translateY(-50%); display: grid; gap: 10px; justify-items: end; }
+.rail button { all: unset; cursor: pointer; display: flex; align-items: center; gap: 10px; font: 400 11.5px/1 var(--mono); letter-spacing: .02em; color: var(--inksoft); transition: color .3s; }
+.rail button:focus-visible { outline: 2px solid var(--oxide); outline-offset: 4px; }
+.rail button i { width: 14px; height: 1px; background: currentColor; transition: width .5s var(--ease); }
+.rail button span { opacity: 0; transform: translateX(6px); transition: opacity .4s, transform .5s var(--ease); }
+.rail button.on { color: var(--ink); }
+.rail button.on i { width: 34px; background: var(--oxide); }
+.rail button.on span, .rail:hover button span { opacity: 1; transform: none; }
+
+.home-rest { position: relative; z-index: 5; background: var(--paper); border-top: 1px solid var(--hair); }
+.home-rest .sect:first-child { padding-top: clamp(64px, 10vh, 120px); }
+
+/* No JavaScript: the chapters simply stack, the photo shows. */
+html:not(.js) .story { height: auto; }
+html:not(.js) .stage { position: relative; height: auto; overflow: visible; padding: 120px var(--gut) 40px; }
+html:not(.js) #pc, html:not(.js) .rail, html:not(.js) .intro-cap { display: none; }
+html:not(.js) .photo { position: relative; width: min(320px, 70vw); transform: none !important; margin: 0 auto 40px; display: block; }
+html:not(.js) .ch { position: relative; left: auto; bottom: auto; width: auto; max-width: 640px; margin: 0 0 72px; }
+
+@media (max-width: 860px) {
+  .bar.on-stage { background: linear-gradient(var(--paper) 72%, rgba(244,241,234,0)); }
+  .stage::after { content: ""; position: absolute; inset: 46% 0 0 0; z-index: 3; pointer-events: none; background: linear-gradient(rgba(244,241,234,0), var(--paper) 30%); }
+  .ch, .ch0 { left: var(--gut); right: var(--gut); width: auto; bottom: clamp(20px, 4svh, 40px); }
+  .ch h2 { font-size: clamp(36px, 11vw, 54px); margin-bottom: 16px; }
+  .ch0 .lead { font-size: clamp(30px, 8.4vw, 42px); margin-bottom: 18px; }
+  .ch .metric { padding: 10px 0; margin-bottom: 12px; }
+  .ch .metric b { font-size: 32px; }
+  .ch p.d { font-size: 15px; line-height: 1.5; margin-bottom: 10px; }
+  .ch .note { display: none; }
+  .ctas { margin-bottom: 20px; }
+  .facts { gap: 12px; padding-top: 12px; }
+  .facts b { font-size: 18px; }
+  .facts span { font-size: 12px; }
+  .rail { display: none; }
+  .intro-cap { top: 120px; bottom: auto; left: var(--gut); right: var(--gut); text-align: left; max-width: none; }
+}
+@media (max-width: 520px) { .facts li:nth-child(3) { display: none; } .facts { grid-template-columns: 1fr 1fr; } }
+@media (max-height: 760px) and (min-width: 861px) { .ch .note { display: none; } .ch h2 { margin-bottom: 18px; } }
+@media (prefers-reduced-motion: reduce) { .js .up { transform: none; } }
+</style>
 </head>
 <body>
-<div id="root"><div class="shell"><aside class="spine"><a class="spine-name" href="./">Yogesh Bhardwaj</a><div class="spine-role">Cloud and platform engineering, Berlin</div><nav class="spine-nav"><a href="./" class="is-on">Index</a><a href="work/" class="">Work</a><a href="about/" class="">About</a><a href="writing/" class="">Writing</a><a href="now/" class="">Now</a><a href="contact/" class="">Contact</a></nav><div class="readout"><div class="readout-row"><span class="t-mono t-mute">Berlin</span><span class="clock">21:01</span></div><div class="readout-row"><span class="t-mono t-mute">Ledger</span><span class="t-mono">10 entries since 2014</span></div></div></aside><div class="col"><div class="main"><div class="scrollbar" aria-hidden="true" style="transform: scaleX(0);"></div><header class="hero"><div class="hero-left"><h1 class="hero-name rv rv-in" data-d="60"><span class="ln">Yogesh</span><span class="ln">Bhardwaj</span></h1><p class="hero-lede rv rv-in" data-d="140">I build the parts of a product that have to keep working: the interface an operator reads at a counter or in a moving van, the service underneath it, the deploy path and the error monitoring behind both.</p></div><div class="hero-side rv rv-in" data-d="220"><div class="hero-row"><span class="t-mono t-mute">Role</span><span class="hero-val">Cloud Lead, Inno2grid GmbH</span></div><div class="hero-row"><span class="t-mono t-mute">Since</span><span class="hero-val">Feb 2021</span></div><div class="hero-row"><span class="t-mono t-mute">Building</span><span class="hero-val">Telemetry ingest, shared IAM and gateway control planes for distributed energy fleets across the German market. Thirty engineers, one shared backbone</span></div><div class="hero-row"><span class="t-mono t-mute">Available</span><span class="hero-val">Mon to Fri after 17:00 CET</span></div></div></header><section class="stats"><div class="stat rv rv-in" data-d="0"><span class="stat-val">2014</span><span class="stat-label">first shipped product</span></div><div class="stat rv rv-in" data-d="80"><span class="stat-val">10</span><span class="stat-label">entries in this ledger</span></div><div class="stat rv rv-in" data-d="160"><span class="stat-val">Go + Python</span><span class="stat-label">under the interface</span></div><div class="stat rv rv-in" data-d="240"><span class="stat-val">React</span><span class="stat-label">when the interface is the product</span></div></section><section class="sect"><div class="sect-head"><h2 class="t-h2">Selected work</h2><span class="t-mono t-mute">10 entries, 2014 → now</span></div><div class="ledger"><a class="ledger-row rv rv-in" data-d="0" href="work/inno2grid/"><span class="ledger-year t-mono">2021 → now</span><span class="ledger-main"><span class="ledger-title">Inno2grid platform</span><span class="ledger-sum">One backbone for a growing fleet of energy sites: telemetry ingest, shared IAM, and the control plane that decides what each gateway does next. Go end to end, the German market, thirty engineers, released against regulator-facing deadlines.</span><span class="chips"><span class="chip">Go</span><span class="chip">Telemetry</span><span class="chip">Shared IAM</span><span class="chip">Control plane</span><span class="chip">AWS</span></span></span><span class="ledger-org"><span class="ledger-org-name">Inno2grid GmbH, Berlin</span><span class="ledger-org-role t-mono">Cloud Lead</span></span></a><a class="ledger-row rv rv-in" data-d="50" href="work/beetsroots/"><span class="ledger-year t-mono">2020 → 21</span><span class="ledger-main"><span class="ledger-title">Beets&amp;Roots</span><span class="ledger-sum">A fast-casual restaurant concept started in 2016: bowls, salads, wraps and soups made fresh. Revamped the UI and its performance, cut production deployment from four minutes to three seconds, and wired in error monitoring so a production defect names its own root cause.</span><span class="chips"><span class="chip">Python</span><span class="chip">React</span><span class="chip">AWS</span><span class="chip">Nginx</span></span></span><span class="ledger-org"><span class="ledger-org-name">Beets&amp;Roots, Berlin</span><span class="ledger-org-role t-mono">Senior Software Engineer</span></span></a><a class="ledger-row rv rv-in" data-d="100" href="work/cerebo/"><span class="ledger-year t-mono">2018 → 19</span><span class="ledger-main"><span class="ledger-title">Cerebo</span><span class="ledger-sum">A dashboard for supply operations on the Motion Track platform: live fleet tracking, workforce performance, same-day operations, re-routing and delivery-route optimisation with ETAs that react to conditions on the ground.</span><span class="chips"><span class="chip">React</span><span class="chip">Python</span><span class="chip">AWS</span><span class="chip">Nginx</span></span></span><span class="ledger-org"><span class="ledger-org-name">Locus.sh</span><span class="ledger-org-role t-mono">Frontend Engineer</span></span></a><a class="ledger-row rv rv-in" data-d="150" href="work/partplay/"><span class="ledger-year t-mono">2018 → 19</span><span class="ledger-main"><span class="ledger-title">Partplay</span><span class="ledger-sum">An online learning platform for musicians: play along with a piece recorded by professional musicians and bands, and record yourself over it. Led the team and built the web dashboard and the Go server applications behind it.</span><span class="chips"><span class="chip">React</span><span class="chip">Go</span><span class="chip">Python</span><span class="chip">Swift</span><span class="chip">Kotlin</span><span class="chip">AWS</span></span></span><span class="ledger-org"><span class="ledger-org-name">Asilverse, for 1 Hub Media Ltd</span><span class="ledger-org-role t-mono">Lead Developer</span></span></a><a class="ledger-row rv rv-in" data-d="200" href="work/complaint-tracking/"><span class="ledger-year t-mono">2017</span><span class="ledger-main"><span class="ledger-title">Complaint Tracking</span><span class="ledger-sum">Complaint intake with a status history per ticket, so an owner can see who answered, when, and what the customer was told, without asking around.</span><span class="chips"><span class="chip">Status history</span><span class="chip">Search</span><span class="chip">Reports</span></span></span><span class="ledger-org"><span class="ledger-org-name">In-house tool</span><span class="ledger-org-role t-mono">Project Lead, full web development</span></span></a><a class="ledger-row rv rv-in" data-d="250" href="work/business-case-modeler/"><span class="ledger-year t-mono">2016</span><span class="ledger-main"><span class="ledger-title">Business Case Modeler</span><span class="ledger-sum">Revenue, cost and investment inputs per model generate a profit-and-loss statement for each business case, then export cleanly to Excel so financial analysts keep working in the sheet they already trust.</span><span class="chips"><span class="chip">Python</span><span class="chip">Excel export</span><span class="chip">Model comparison</span></span></span><span class="ledger-org"><span class="ledger-org-name">Merck (freelance)</span><span class="ledger-org-role t-mono">Software developer</span></span></a><a class="ledger-row rv rv-in" data-d="300" href="work/design-automater/"><span class="ledger-year t-mono">2016</span><span class="ledger-main"><span class="ledger-title">Design Automater</span><span class="ledger-sum">Designers prepare product listings through a deliberately small interface, while inventory updates flow automatically to Amazon and Flipkart. A day of manual listing work dropped to about an hour.</span><span class="chips"><span class="chip">Queues</span><span class="chip">Marketplace APIs</span><span class="chip">Design tooling</span></span></span><span class="ledger-org"><span class="ledger-org-name">Matt3r</span><span class="ledger-org-role t-mono">Technical Lead</span></span></a><a class="ledger-row rv rv-in" data-d="350" href="work/concax/"><span class="ledger-year t-mono">2015</span><span class="ledger-main"><span class="ledger-title">Concax</span><span class="ledger-sum">An advanced full-service B2B marketplace: suppliers list, buyers compare, orders close inside one flow instead of across email threads.</span><span class="chips"><span class="chip">Node.js</span><span class="chip">Search</span><span class="chip">Payments</span></span></span><span class="ledger-org"><span class="ledger-org-name">Fairfax</span><span class="ledger-org-role t-mono">Software developer</span></span></a><a class="ledger-row rv rv-in" data-d="400" href="work/yurii/"><span class="ledger-year t-mono">2015/16</span><span class="ledger-main"><span class="ledger-title">Yurii</span><span class="ledger-sum">Travellers who want local culture meet locals who design their own tours. Guides publish their own listings directly, without an intermediary desk, and the marketplace stayed ahead of its delivery date.</span><span class="chips"><span class="chip">PHP</span><span class="chip">MySQL</span><span class="chip">Responsive front end</span></span></span><span class="ledger-org"><span class="ledger-org-name">Harrier Tours and Travels</span><span class="ledger-org-role t-mono">Lead Developer</span></span></a><a class="ledger-row rv rv-in" data-d="450" href="work/search-box/"><span class="ledger-year t-mono">2014/15</span><span class="ledger-main"><span class="ledger-title">Search Box</span><span class="ledger-sum">One device reaches files, photos and video on every other device: over Wi-Fi and LAN at home, across networks over the internet, with per-user sharing permissions. Published in the Advances in Computer Science and Information Journal.</span><span class="chips"><span class="chip">Go</span><span class="chip">REST APIs</span><span class="chip">LAN discovery</span><span class="chip">Streaming</span></span></span><span class="ledger-org"><span class="ledger-org-name">Independent, Bangalore</span><span class="ledger-org-role t-mono">Project Lead, API design</span></span></a></div></section><section class="sect"><div class="sect-head"><h2 class="t-h2">How I work</h2><span class="t-mono t-mute">Four rules, still held</span></div><dl class="defs"><div class="def rv rv-in" data-d="0"><dt>Boring infrastructure</dt><dd>Choose the store everyone can hire for. Clever is a cost, not a feature.</dd></div><div class="def rv rv-in" data-d="60"><dt>Delete first</dt><dd>Before adding a layer, remove one. Most throughput comes from work that stops happening.</dd></div><div class="def rv rv-in" data-d="120"><dt>Audit trail by default</dt><dd>Every reading keeps its origin and timestamp, so an answer six months later matches the one on the day.</dd></div><div class="def rv rv-in" data-d="180"><dt>Small teams, low ceremony</dt><dd>Thirty engineers, direct handoffs, no queue between the person who writes the code and the person who runs it.</dd></div></dl></section><section class="sect"><div class="fig-frame rv rv-in" data-d="0"><img class="fig-img" src="img/home.webp" alt="Ingest and query path across four stacked bands"><div class="fig-caption"><span class="t-mono">Fig. 1: one ingest path, four read models</span><span class="t-mono t-mute">Inno2grid, Feb 2021 →</span></div></div></section><footer class="footer"><div class="footer-inner"><span class="t-mono t-mute">Berlin, Germany</span><a class="t-mono t-accent" href="mailto:yogesh.bhardwaj@hotmail.com">yogesh.bhardwaj@hotmail.com</a></div></footer></div></div></div></div>
-<script>(function(){
-var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-var nodes=[].slice.call(document.querySelectorAll('.rv'));
-if(rm||!('IntersectionObserver' in window)){nodes.forEach(function(n){n.classList.add('rv-in');});}
-else{nodes.forEach(function(n){n.style.transitionDelay=(parseInt(n.getAttribute('data-d')||'0',10))+'ms';});
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('rv-in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px',threshold:0.05});
-nodes.forEach(function(n){io.observe(n)});}
-if(!rm){[].slice.call(document.querySelectorAll('.stat-val')).forEach(function(node){
-var txt=(node.textContent||'').trim(),m=txt.match(/^(\d+)([\s\S]*)$/);if(!m)return;
-var to=parseInt(m[1],10),suf=m[2],dur=700,start=performance.now();
-var tick=function(now){var p=Math.min(1,(now-start)/dur);node.textContent=Math.round(to*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(tick);};
-requestAnimationFrame(tick);});}
-var clocks=[].slice.call(document.querySelectorAll('.clock'));
-var fmt=function(){return new Date().toLocaleTimeString('en-GB',{timeZone:'Europe/Berlin',hour12:false,hour:'2-digit',minute:'2-digit'});};
-var paintClock=function(){clocks.forEach(function(n){n.textContent=fmt();});};paintClock();setInterval(paintClock,15000);
-var bar=document.querySelector('.scrollbar');
-if(bar){var paint=function(){var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
-bar.style.transform='scaleX('+(max>0?Math.min(1,h.scrollTop/max):1)+')';};paint();
-window.addEventListener('scroll',paint,{passive:true});window.addEventListener('resize',paint);}
-})();</script>
-</body></html>
+<header class="bar on-stage"><a class="mark" href="./">Yogesh Bhardwaj</a><nav class="bar-nav" aria-label="Primary"><a href="work/">Work</a><a href="about/">About</a><a href="writing/">Writing</a><a href="now/">Now</a><a href="contact/">Contact</a><a href="cv.pdf">CV</a></nav><a class="status" aria-label="Open to conversations, go to contact" href="contact/"><i aria-hidden="true"></i><span>Open to conversations</span></a></header>
+<main>
+  <section class="story" aria-label="Introduction and selected work">
+    <div class="stage">
+      <div class="light" aria-hidden="true"></div>
+      <canvas id="pc" aria-hidden="true"></canvas>
+      <div class="floor" aria-hidden="true"></div>
+      <img class="photo" src="assets/hero/stool-cut.webp" width="589" height="1344" alt="Yogesh Bhardwaj, smiling, sitting on a wooden stool in a grey sweater" fetchpriority="high">
+      <p class="intro-cap t-mono t-mute" aria-hidden="true"><b>10,000 points.</b> One for each gateway on the platform I lead.</p>
+
+      <article class="ch ch0" data-i="0">
+        <h1 class="idx t-mono up d1">Yogesh Bhardwaj, platform lead for cloud and AI infrastructure. Berlin.</h1>
+        <p class="lead up d2">I build the parts of a product that <em>have to keep working.</em></p>
+        <div class="ctas up d3"><a class="cta primary" href="mailto:yogesh.bhardwaj@hotmail.com">Email me</a><a class="cta" href="cv.pdf">Download CV</a><a class="cta" href="work/" data-go="1">See the work ↓</a></div>
+        <ul class="facts up d4">
+          <li><b>10,000+</b><span>edge gateways on the platform I lead</span></li>
+          <li><b>Since 2014</b><span>shipping software, 11 entries in the ledger</span></li>
+          <li><b>Inno2grid</b><span>Cloud Lead · Schneider Electric</span></li>
+        </ul>
+      </article>
+
+      <article class="ch" data-i="1" id="ch1">
+        <p class="idx t-mono">01 · Jan 2022 – now</p>
+        <h2><a href="work/inno2grid/">Inno2grid platform</a></h2>
+        <div class="metric"><b>10,000+</b><span>edge gateways<br>on one backbone</span></div>
+        <p class="d">Telemetry ingest, shared IAM and a gateway control plane for distributed renewable energy sites in Germany, in Go on AWS and Azure. Built by thirty engineers, released against regulator-facing deadlines.</p>
+        <p class="role t-mono t-mute"><span>Cloud Lead · Inno2grid GmbH (Schneider Electric)</span><a href="work/inno2grid/">Read the case →</a></p>
+        <p class="note t-mono"><i></i>Each point is a gateway. The oxide streaks are telemetry heading for the control plane.</p>
+      </article>
+
+      <article class="ch" data-i="2">
+        <p class="idx t-mono">02 · 2025 – 2026</p>
+        <h2><a href="work/ai-infrastructure/">AI infrastructure</a></h2>
+        <div class="metric"><b>200k</b><span>tokens of context per agent,<br>several agents at once</span></div>
+        <p class="d">A self-hosted LLM inference stack on NVIDIA DGX Spark hardware with vLLM and SGLang, plus the API proxy, MCP servers and agent harnesses around it.</p>
+        <p class="role t-mono t-mute"><span>Independent · Berlin</span><a href="work/ai-infrastructure/">Read the case →</a></p>
+        <p class="note t-mono"><i></i>The rack serves; each lane is an agent streaming tokens.</p>
+      </article>
+
+      <article class="ch" data-i="3">
+        <p class="idx t-mono">03 · Sep 2020 – Dec 2021</p>
+        <h2><a href="work/beetsroots/">Beets&amp;Roots</a></h2>
+        <div class="metric"><b data-clock>4:00</b><span>production deploy,<br>before and after the rebuild</span></div>
+        <p class="d">Rebuilt the deployment pipeline: about four minutes to three seconds, no downtime during active hours, so customers kept ordering. Sentry linked to Jira alerts the responsible team before an issue disrupts operations.</p>
+        <p class="role t-mono t-mute"><span>Senior Software Engineer · Berlin</span><a href="work/beetsroots/">Read the case →</a></p>
+        <p class="note t-mono"><i></i>Keep scrolling: the pipeline shrinks the way the deploy did.</p>
+      </article>
+
+      <article class="ch" data-i="4">
+        <p class="idx t-mono">04 · Sep 2019 – 2020</p>
+        <h2><a href="work/cerebo/">Cerebo</a></h2>
+        <div class="metric"><b>Live</b><span>planned tours against<br>real-time execution</span></div>
+        <p class="d">The Motion Track module of a supply-operations dashboard: live fleet tracking, the day’s planned work, and a Gantt timeline that sets planned tours against execution so deviations show up as they happen.</p>
+        <p class="role t-mono t-mute"><span>Frontend Developer · Locus.sh</span><a href="work/cerebo/">Read the case →</a></p>
+        <p class="note t-mono"><i></i>Grey is the plan, ink is what ran. Oxide tours are running late.</p>
+      </article>
+
+      <article class="ch" data-i="5">
+        <p class="idx t-mono">05 · Aug 2018 – Jul 2019</p>
+        <h2><a href="work/partplay/">Partplay</a></h2>
+        <div class="metric"><b>0.0002 s</b><span>iOS sync,<br>down from 0.01 s</span></div>
+        <p class="d">A music learning platform across web, iOS and Android: play along with a recording by professional musicians, then record yourself over it. Led a team of 10+ and built the web dashboard and the server applications.</p>
+        <p class="role t-mono t-mute"><span>Lead Developer · Asilverse, for 1 Hub Media</span><a href="work/partplay/">Read the case →</a></p>
+        <p class="note t-mono"><i></i>Top: the professional take. Bottom: yours, in sync over it.</p>
+      </article>
+
+      <nav class="rail" aria-label="Chapters">
+        <button type="button" data-go="0" class="on"><span>Intro</span><i></i></button>
+        <button type="button" data-go="1"><span>Inno2grid</span><i></i></button>
+        <button type="button" data-go="2"><span>AI infrastructure</span><i></i></button>
+        <button type="button" data-go="3"><span>Beets&amp;Roots</span><i></i></button>
+        <button type="button" data-go="4"><span>Cerebo</span><i></i></button>
+        <button type="button" data-go="5"><span>Partplay</span><i></i></button>
+      </nav>
+    </div>
+  </section>
+
+  <div class="home-rest">
+    <div class="shell">
+      <section class="sect" id="work">
+        <div class="sect-head"><h2 class="t-h2">Selected work</h2><span class="t-mono t-mute">11 entries, 2014 – now</span></div>
+        <div class="ledger"><a class="ledger-row rv" data-d="0" href="work/inno2grid/"><span class="ledger-year t-mono">2022 – now</span><span class="ledger-main"><span class="ledger-title">Inno2grid platform</span><span class="ledger-sum">One backbone for a growing fleet of energy sites: telemetry ingest, shared IAM, and the control plane that decides what each gateway does next. Go end to end, the German market, built by thirty engineers and serving over 10,000 edge gateways, released against regulator-facing deadlines.</span><span class="chips"><span class="chip">Go</span><span class="chip">Telemetry</span><span class="chip">Shared IAM</span><span class="chip">Control plane</span><span class="chip">AWS</span><span class="chip">Azure</span></span></span><span class="ledger-org"><span class="ledger-org-name">Inno2grid GmbH (Schneider Electric), Berlin</span><span class="ledger-org-role t-mono">Cloud Lead</span></span></a><a class="ledger-row rv" data-d="50" href="work/ai-infrastructure/"><span class="ledger-year t-mono">2025 – 2026</span><span class="ledger-main"><span class="ledger-title">AI infrastructure</span><span class="ledger-sum">Self-hosted LLM inference on a DGX Spark, serving coding agents at 200k-token context: the serving stack, the API proxies in front of it, and the MCP servers and agent harnesses around both.</span><span class="chips"><span class="chip">vLLM</span><span class="chip">SGLang</span><span class="chip">MCP</span><span class="chip">FastAPI</span></span></span><span class="ledger-org"><span class="ledger-org-name">Independent, Berlin</span><span class="ledger-org-role t-mono">Inference and agent tooling</span></span></a><a class="ledger-row rv" data-d="100" href="work/beetsroots/"><span class="ledger-year t-mono">2020 – 2021</span><span class="ledger-main"><span class="ledger-title">Beets&amp;Roots</span><span class="ledger-sum">A fast-casual restaurant concept started in 2016: bowls, salads, wraps and soups made fresh. Rebuilt the production deployment pipeline: four minutes to three seconds, no downtime during active hours, and Sentry wired to Jira so a production issue names its own root cause.</span><span class="chips"><span class="chip">Python</span><span class="chip">React</span><span class="chip">PostgreSQL</span><span class="chip">Redis</span><span class="chip">AWS</span><span class="chip">Nginx</span><span class="chip">Sentry</span></span></span><span class="ledger-org"><span class="ledger-org-name">Beets&amp;Roots, Berlin</span><span class="ledger-org-role t-mono">Senior Software Engineer</span></span></a><a class="ledger-row rv" data-d="150" href="work/cerebo/"><span class="ledger-year t-mono">2019 – 2020</span><span class="ledger-main"><span class="ledger-title">Cerebo</span><span class="ledger-sum">A dashboard for supply operations on the Motion Track platform: live fleet tracking, workforce performance, same-day operations, re-routing and delivery-route optimisation with ETAs that react to conditions on the ground.</span><span class="chips"><span class="chip">React</span><span class="chip">Python</span><span class="chip">AWS</span></span></span><span class="ledger-org"><span class="ledger-org-name">Locus.sh (Cerebo)</span><span class="ledger-org-role t-mono">Frontend Developer</span></span></a><a class="ledger-row rv" data-d="200" href="work/partplay/"><span class="ledger-year t-mono">2018 – 2019</span><span class="ledger-main"><span class="ledger-title">Partplay</span><span class="ledger-sum">An online learning platform for musicians: play along with a piece recorded by professional musicians and bands, and record yourself over it. Led the team and built the web dashboard and the Go server applications behind it.</span><span class="chips"><span class="chip">React</span><span class="chip">Go</span><span class="chip">Python</span><span class="chip">Swift</span><span class="chip">Kotlin</span><span class="chip">AWS</span></span></span><span class="ledger-org"><span class="ledger-org-name">Asilverse, for 1 Hub Media Ltd</span><span class="ledger-org-role t-mono">Lead Developer</span></span></a><a class="ledger-row rv" data-d="250" href="work/swapp/"><span class="ledger-year t-mono">2017 – 2018</span><span class="ledger-main"><span class="ledger-title">Swapp</span><span class="ledger-sum">University management system at Asilverse: the architecture, plus analytics relating student performance to attendance, teaching and activities.</span><span class="chips"><span class="chip">Python</span><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">AWS</span></span></span><span class="ledger-org"><span class="ledger-org-name">Asilverse (Swapp)</span><span class="ledger-org-role t-mono">Senior Software Engineer</span></span></a><a class="ledger-row rv" data-d="300" href="work/complaint-tracking/"><span class="ledger-year t-mono">2017</span><span class="ledger-main"><span class="ledger-title">Complaint Tracking</span><span class="ledger-sum">Complaint intake with a status history per ticket, so an owner can see who answered, when, and what the customer was told, without asking around.</span><span class="chips"><span class="chip">Status history</span><span class="chip">Search</span><span class="chip">Reports</span></span></span><span class="ledger-org"><span class="ledger-org-name">In-house tool</span><span class="ledger-org-role t-mono">Project Lead, full web development</span></span></a><a class="ledger-row rv" data-d="350" href="work/independent/"><span class="ledger-year t-mono">2016 – 2017</span><span class="ledger-main"><span class="ledger-title">Independent work</span><span class="ledger-sum">Three client projects: Ticombo’s event-data pipeline that replaced manual ticketing entry, Deloitte Digital’s revenue, cost and investment modeler for Merck, and Matt3r’s design workflow and Amazon/Flipkart inventory automation.</span><span class="chips"><span class="chip">Python</span><span class="chip">Node.js</span><span class="chip">Pandas</span><span class="chip">OpenCV</span></span></span><span class="ledger-org"><span class="ledger-org-name">Client projects</span><span class="ledger-org-role t-mono">Independent Software Engineer</span></span></a><a class="ledger-row rv" data-d="400" href="work/concax/"><span class="ledger-year t-mono">2015</span><span class="ledger-main"><span class="ledger-title">Concax</span><span class="ledger-sum">An advanced full-service B2B marketplace: suppliers list, buyers compare, orders close inside one flow instead of across email threads.</span><span class="chips"><span class="chip">Node.js</span><span class="chip">Search</span><span class="chip">Payments</span></span></span><span class="ledger-org"><span class="ledger-org-name">Fairfax</span><span class="ledger-org-role t-mono">Software developer</span></span></a><a class="ledger-row rv" data-d="450" href="work/yurii/"><span class="ledger-year t-mono">2015 – 2016</span><span class="ledger-main"><span class="ledger-title">Yurii</span><span class="ledger-sum">Travellers who want local culture meet locals who design their own tours. Guides publish their own listings directly, without an intermediary desk, Led the development team and ran technical hiring, and the marketplace still shipped ahead of its delivery date.</span><span class="chips"><span class="chip">Marketplace UI</span><span class="chip">Team lead</span><span class="chip">Technical hiring</span></span></span><span class="ledger-org"><span class="ledger-org-name">Harrier Travels Ltd (Yurii)</span><span class="ledger-org-role t-mono">Software Engineer</span></span></a><a class="ledger-row rv" data-d="500" href="work/search-box/"><span class="ledger-year t-mono">2014 – 2015</span><span class="ledger-main"><span class="ledger-title">Search Box</span><span class="ledger-sum">One device reaches files, photos and video on every other device: over Wi-Fi and LAN at home, across networks over the internet, with per-user sharing permissions. Published in the Advances in Computer Science and Information Journal.</span><span class="chips"><span class="chip">Go</span><span class="chip">REST APIs</span><span class="chip">LAN discovery</span><span class="chip">Streaming</span></span></span><span class="ledger-org"><span class="ledger-org-name">Independent, Bangalore</span><span class="ledger-org-role t-mono">Project Lead, API design</span></span></a></div>
+      </section>
+      <section class="sect">
+        <div class="sect-head"><h2 class="t-h2">How I work</h2><span class="t-mono t-mute">Four rules, still held</span></div>
+        <dl class="defs"><div class="def rv" data-d="0"><dt>Boring infrastructure</dt><dd>Choose the store everyone can hire for. Clever is a cost, not a feature.</dd></div><div class="def rv" data-d="60"><dt>Delete first</dt><dd>Before adding a layer, remove one. Most throughput comes from work that stops happening.</dd></div><div class="def rv" data-d="120"><dt>Audit trail by default</dt><dd>Every reading keeps its origin and timestamp, so an answer six months later matches the one on the day.</dd></div><div class="def rv" data-d="180"><dt>Small teams, low ceremony</dt><dd>Thirty engineers, direct handoffs, no queue between the person who writes the code and the person who runs it.</dd></div></dl>
+      </section>
+      <footer class="site-foot"><div class="sf-cta"><a class="sf-big" href="mailto:yogesh.bhardwaj@hotmail.com">Let’s talk.</a><div class="sf-side"><p>Looking for a platform lead or staff platform role in cloud and AI infrastructure, in Berlin or remote in Germany. Email first; I reply the same day.</p><a class="cta primary" href="cv.pdf">Download CV</a></div></div><div class="sf-meta t-mono"><span>Berlin <span class="clock">--:--</span></span><span><a href="https://github.com/yotix">GitHub</a> · <a href="https://medium.com/@yogesh.bhardwaj">Medium</a> · <a href="https://www.linkedin.com/in/yotix">LinkedIn</a></span><a href="mailto:yogesh.bhardwaj@hotmail.com">yogesh.bhardwaj@hotmail.com</a></div></footer>
+    </div>
+  </div>
+</main>
+
+<script src="assets/preview.js" defer></script>
+<script>
+/* Reveal, Berlin clock, solid bar once the story has scrolled past. */
+(function () {
+  var rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var nodes = [].slice.call(document.querySelectorAll(".rv"));
+  if (rm || !("IntersectionObserver" in window)) nodes.forEach(function (n) { n.classList.add("rv-in"); });
+  else {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("rv-in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px", threshold: .05 });
+    nodes.forEach(function (n) { n.style.transitionDelay = (parseInt(n.getAttribute("data-d") || "0", 10)) + "ms"; io.observe(n); });
+  }
+  var clocks = [].slice.call(document.querySelectorAll(".clock"));
+  var paint = function () { var t = new Date().toLocaleTimeString("en-GB", { timeZone: "Europe/Berlin", hour12: false, hour: "2-digit", minute: "2-digit" }); clocks.forEach(function (n) { n.textContent = t; }); };
+  paint(); setInterval(paint, 15000);
+  var bar = document.querySelector(".bar"), story = document.querySelector(".story");
+  var solid = function () { bar.classList.toggle("is-solid", story.getBoundingClientRect().bottom < 80); };
+  solid(); addEventListener("scroll", solid, { passive: true });
+})();
+</script>
+<script>
+/* The particle story: one sticky stage; scroll moves 10,000 points between formations. */
+(() => {
+  "use strict";
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const low = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
+  const N = low ? 6000 : 10000, NCH = 6, PIPE = 3;
+  const story = document.querySelector(".story"), stage = document.querySelector(".stage");
+  const cv = document.getElementById("pc"), photo = document.querySelector(".photo"), cap = document.querySelector(".intro-cap");
+  const chs = [...document.querySelectorAll(".ch")], rail = [...document.querySelectorAll(".rail button")];
+  const clock = document.querySelector("[data-clock]"), floor = document.querySelector(".floor"), light = document.querySelector(".light");
+  if (N !== 10000) cap.innerHTML = "<b>Each point</b> stands for a gateway on the platform I lead.";
+
+  const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v;
+  const sstep = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+  const eio = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const fract = v => v - Math.floor(v);
+  const mulberry = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const INK = [.063, .071, .078], OX = [.663, .29, .157], GREY = [.55, .53, .5];
+
+  const rr = mulberry(11);
+  const seed = new Float32Array(N), r2 = new Float32Array(N), r3 = new Float32Array(N);
+  for (let i = 0; i < N; i++) { seed[i] = rr(); r2[i] = rr(); r3[i] = rr(); }
+
+  let W = 0, H = 0, mobile = false, s = 0, q = 0;
+  const readScroll = () => {
+    s = clamp(-story.getBoundingClientRect().top / stage.clientHeight, 0, NCH - 1);
+    q = reduce ? (s >= PIPE ? 1 : 0) : sstep(PIPE - .24, PIPE + .16, s);
+  };
+  const paintCopy = () => {
+    chs.forEach((el, k) => {
+      const d = s - k, o = reduce ? (Math.round(s) === k ? 1 : 0) : 1 - sstep(.2, .42, Math.abs(d));
+      el.style.opacity = o; el.style.visibility = o > .01 ? "visible" : "hidden";
+      el.style.transform = reduce ? "" : `translate3d(0, ${(-d * 70).toFixed(1)}px, 0)`;
+    });
+    const on = Math.round(s);
+    rail.forEach((b, k) => { b.classList.toggle("on", k === on); b.setAttribute("aria-current", k === on ? "step" : "false"); });
+    if (clock) { const sec = Math.round(240 - 237 * q); clock.textContent = `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`; }
+  };
+  const goTo = k => scrollTo({ top: story.offsetTop + k * stage.clientHeight + 2, behavior: reduce ? "auto" : "smooth" });
+  document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", e => { e.preventDefault(); goTo(+b.dataset.go); }));
+
+  let P = { x: 0, y: 0, w: 0, h: 0 }, Rg = { x: 0, y: 0, w: 0, h: 0 };
+  const layout = () => {
+    W = stage.clientWidth; H = stage.clientHeight; mobile = W <= 860;
+    if (mobile) {
+      const h = Math.min(H * .47, W * 1.1), w = h * 589 / 1344;
+      P = { x: W / 2 - w / 2, y: H * .12, w, h };
+      Rg = { x: W * .06, y: H * .13, w: W * .88, h: H * .38 };
+    } else {
+      const h = Math.min(H * .84, 1100), w = h * 589 / 1344;
+      P = { x: W * .69 - w / 2, y: H * .975 - h, w, h };
+      Rg = { x: W * .49, y: H * .14, w: W * .37, h: H * .76 };
+    }
+    photo.style.width = P.w + "px";
+    photo.style.transform = `translate3d(${P.x}px, ${P.y}px, 0)`;
+    const fw = P.w * 1.3, fh = P.w * .2;
+    floor.style.width = fw + "px"; floor.style.height = fh + "px";
+    floor.style.transform = `translate3d(${P.x + P.w / 2 - fw / 2}px, ${P.y + P.h - fh * .62}px, 0)`;
+  };
+
+  const gl = cv.getContext("webgl", { antialias: false, alpha: true, premultipliedAlpha: true, powerPreference: "high-performance" });
+  if (!gl) {
+    const plain = () => { readScroll(); paintCopy(); photo.style.opacity = floor.style.opacity = 1 - sstep(.03, .26, s); };
+    layout(); plain(); stage.classList.add("ready");
+    addEventListener("scroll", plain, { passive: true }); addEventListener("resize", () => { layout(); plain(); });
+    return;
+  }
+  const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+  const prog = gl.createProgram();
+  gl.attachShader(prog, sh(gl.VERTEX_SHADER, "attribute vec2 p;attribute vec4 c;uniform vec2 res;uniform float sz;varying vec4 v;void main(){vec2 q=p/res*2.-1.;gl_Position=vec4(q.x,-q.y,0.,1.);gl_PointSize=sz;v=c;}"));
+  gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, "precision mediump float;uniform float soft;varying vec4 v;void main(){float d=length(gl_PointCoord-.5);float h=smoothstep(.5,.3,d),g=pow(max(0.,1.-d*2.),2.2);float a=v.a*mix(h,g,soft);gl_FragColor=vec4(v.rgb*a,a);}"));
+  gl.linkProgram(prog); gl.useProgram(prog);
+  const aP = gl.getAttribLocation(prog, "p"), aC = gl.getAttribLocation(prog, "c");
+  const uRes = gl.getUniformLocation(prog, "res"), uSz = gl.getUniformLocation(prog, "sz"), uSoft = gl.getUniformLocation(prog, "soft");
+  const bP = gl.createBuffer(), bC = gl.createBuffer();
+  const POS = new Float32Array(N * 2), COL = new Float32Array(N * 4), GPOS = new Float32Array(N * 2), GCOL = new Float32Array(N * 4);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  let dpr = 1;
+
+  let ox = 0, oy = 0, oa = 0;
+  const mk = () => ({ p: new Float32Array(N * 2), c: new Float32Array(N * 4), dyn: null });
+  const setC = (f, i, rgb, a) => { f.c[i * 4] = rgb[0]; f.c[i * 4 + 1] = rgb[1]; f.c[i * 4 + 2] = rgb[2]; f.c[i * 4 + 3] = a; };
+  let FLEET, F = [], sample = null;
+
+  const buildFleet = () => {
+    const f = mk(), cols = Math.round(Math.sqrt(N * W / H)), rows = Math.ceil(N / cols), sx = W / cols, sy = H / rows;
+    for (let i = 0; i < N; i++) {
+      f.p[i * 2] = (i % cols + .5 + (r2[i] - .5) * .5) * sx; f.p[i * 2 + 1] = (Math.floor(i / cols) + .5 + (r3[i] - .5) * .5) * sy;
+      setC(f, i, seed[i] > .965 ? OX : INK, seed[i] > .965 ? .9 : .28);
+    }
+    f.dyn = (i, t) => { if (seed[i] > .965) oa = .25 + .75 * Math.pow(.5 + .5 * Math.sin(t * 2.2 + r3[i] * 40), 6); };
+    return f;
+  };
+
+  const buildPortrait = () => {
+    if (!sample) return buildFleet();
+    const f = mk(), { w, h, px } = sample, n = px.length / 5, pick = mulberry(5);
+    for (let i = 0; i < N; i++) {
+      const k = Math.floor(pick() * n) * 5;
+      f.p[i * 2] = P.x + (px[k] + pick()) / w * P.w; f.p[i * 2 + 1] = P.y + (px[k + 1] + pick()) / h * P.h;
+      setC(f, i, [px[k + 2], px[k + 3], px[k + 4]], .95);
+    }
+    return f;
+  };
+
+  /* Inno2grid: Germany, roughly; gateways clustered around cities; telemetry to a control-plane hub */
+  const DE = [[7.0,53.6],[8.0,53.7],[8.6,53.9],[8.9,54.4],[8.6,54.9],[9.6,54.9],[10.9,54.4],[11.1,54.0],[12.3,54.2],[13.5,54.5],[14.2,53.9],[14.4,53.3],[14.1,52.8],[14.6,52.4],[14.8,51.5],[15.0,51.0],[14.3,50.9],[12.9,50.3],[12.1,50.3],[12.5,49.6],[13.0,49.3],[13.8,48.8],[13.3,48.3],[12.8,47.7],[13.0,47.5],[12.2,47.6],[11.1,47.4],[10.2,47.3],[9.6,47.5],[8.6,47.6],[7.6,47.6],[7.5,48.1],[8.2,49.0],[6.4,49.5],[6.1,50.1],[6.0,50.8],[5.9,51.0],[6.2,51.4],[6.0,51.9],[6.8,52.1],[7.0,52.6],[7.2,53.2]];
+  const CITIES = [[13.4,52.52,3],[10.0,53.55,2.2],[11.58,48.14,2.4],[6.96,50.94,2],[8.68,50.11,2],[9.18,48.78,1.6],[6.77,51.23,1.5],[12.37,51.34,1.3],[13.74,51.05,1.1],[9.73,52.37,1.3],[11.08,49.45,1.2],[8.8,53.08,1.1],[7.46,51.51,1.6],[10.13,54.32,.9],[8.4,49.0,1],[12.1,54.09,.8]];
+  const buildMap = () => {
+    const f = mk(), k = Math.cos(51.2 * Math.PI / 180);
+    const pr = ([lo, la]) => [(lo - 10.45) * k, -(la - 51.1)];
+    const poly = DE.map(pr), xs = poly.map(p => p[0]), ys = poly.map(p => p[1]);
+    const bx0 = Math.min(...xs), bx1 = Math.max(...xs), by0 = Math.min(...ys), by1 = Math.max(...ys);
+    const sc = Math.min(Rg.w * (mobile ? .62 : .78) / (bx1 - bx0), Rg.h * .96 / (by1 - by0));
+    const ox0 = Rg.x + (mobile ? Rg.w * .04 : 0), oy0 = Rg.y + (Rg.h - (by1 - by0) * sc) / 2;
+    const toS = ([x, y]) => [ox0 + (x - bx0) * sc, oy0 + (y - by0) * sc];
+    const SP = poly.map(toS);
+    const inside = (x, y) => { let c = false; for (let a = 0, b = SP.length - 1; a < SP.length; b = a++) { const [xa, ya] = SP[a], [xb, yb] = SP[b]; if ((ya > y) !== (yb > y) && x < (xb - xa) * (y - ya) / (yb - ya) + xa) c = !c; } return c; };
+    const per = []; let L = 0;
+    for (let a = 0; a < SP.length; a++) { const b = SP[(a + 1) % SP.length]; per.push(L); L += Math.hypot(b[0] - SP[a][0], b[1] - SP[a][1]); }
+    const onEdge = u => { const d = u * L; let a = 0; while (a < per.length - 1 && per[a + 1] < d) a++; const A = SP[a], B = SP[(a + 1) % SP.length], seg = (a + 1 < per.length ? per[a + 1] : L) - per[a], t = seg ? (d - per[a]) / seg : 0; return [A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t]; };
+    const C = CITIES.map(([lo, la, w]) => [...toS(pr([lo, la])), w]), CW = C.reduce((s, c) => s + c[2], 0);
+    const g = mulberry(23), gauss = () => Math.sqrt(-2 * Math.log(g() + 1e-9)) * Math.cos(6.2832 * g());
+    const minx = Math.min(...SP.map(p => p[0])), maxx = Math.max(...SP.map(p => p[0])), miny = Math.min(...SP.map(p => p[1])), maxy = Math.max(...SP.map(p => p[1]));
+    const hub = mobile ? [Rg.x + Rg.w * .93, Rg.y + Rg.h * .12] : [Rg.x + Rg.w * 1.02, Rg.y + Rg.h * .08];
+    const gx = new Float32Array(N), gy = new Float32Array(N);
+    for (let i = 0; i < N; i++) {
+      let x, y; const m = r2[i];
+      if (m < .09) [x, y] = onEdge(r3[i]);
+      else if (m < .6) {
+        let pk = g() * CW, c = C[0]; for (const cc of C) { pk -= cc[2]; if (pk <= 0) { c = cc; break; } }
+        const sig = (maxx - minx) * (.022 + .03 * g());
+        for (let tries = 0; tries < 24; tries++) { x = c[0] + gauss() * sig; y = c[1] + gauss() * sig; if (inside(x, y)) break; }
+        if (!inside(x, y)) { x = c[0]; y = c[1]; }
+      } else for (let tries = 0; tries < 40; tries++) { x = minx + g() * (maxx - minx); y = miny + g() * (maxy - miny); if (inside(x, y)) break; }
+      gx[i] = x; gy[i] = y; f.p[i * 2] = x; f.p[i * 2 + 1] = y;
+      setC(f, i, seed[i] > .9 ? OX : INK, m < .09 ? .5 : .78);
+    }
+    f.dyn = (i, t) => {
+      const sd = seed[i];
+      if (sd > .962) {
+        const u = fract(t * .2 + r3[i] * 7), e = u * u;
+        ox = gx[i] + (hub[0] - gx[i]) * e; oy = gy[i] + (hub[1] - gy[i]) * e - Math.sin(u * Math.PI) * 30; oa = Math.sin(u * Math.PI) * .95;
+      } else if (sd > .9) oa = .25 + .75 * Math.pow(.5 + .5 * Math.sin(t * 2.4 + r3[i] * 40), 4);
+    };
+    return f;
+  };
+
+  /* AI infrastructure: a server rack, and token streams leaving it in lanes */
+  const buildRack = () => {
+    const f = mk(), units = 8, lanes = mobile ? 12 : 18;
+    const rx = Rg.x + Rg.w * (mobile ? .02 : .04), rw = Rg.w * (mobile ? .34 : .32), ry = Rg.y + Rg.h * .06, rh = Rg.h * .88;
+    const uh = rh / units, gap = uh * .16, sx0 = rx + rw + Rg.w * .03, len = Rg.x + Rg.w - sx0;
+    const sp = new Float32Array(lanes); for (let l = 0; l < lanes; l++) sp[l] = .045 + .07 * fract(Math.sin(l * 91.7) * 43758.5);
+    for (let i = 0; i < N; i++) {
+      const sd = seed[i]; let x, y, rgb = INK, a = .8;
+      if (sd < .44) {
+        const u = Math.floor(r2[i] * units), top = ry + u * uh, h = uh - gap;
+        if (sd < .03) { x = rx + rw - 14 - (r3[i] < .5 ? 0 : 9); y = top + h / 2; rgb = OX; a = 1; }
+        else if (r3[i] < .45) {
+          const per = 2 * (rw + h), d = fract(r3[i] / .45 + r2[i] * 13) * per;
+          if (d < rw) { x = rx + d; y = top; } else if (d < rw + h) { x = rx + rw; y = top + d - rw; } else if (d < 2 * rw + h) { x = rx + rw - (d - rw - h); y = top + h; } else { x = rx; y = top + h - (d - 2 * rw - h); }
+        } else { const row = Math.floor(fract(r3[i] * 7.3) * 3); x = rx + 10 + fract(r2[i] * 31 + r3[i] * 17) * (rw * .62); y = top + h * (.3 + row * .2); a = .5; }
+      } else { const l = Math.floor(r2[i] * lanes); x = sx0; y = ry + (l + .5) / lanes * rh; rgb = sd > .94 ? OX : INK; }
+      f.p[i * 2] = x; f.p[i * 2 + 1] = y; setC(f, i, rgb, a);
+    }
+    f.dyn = (i, t) => {
+      const sd = seed[i];
+      if (sd >= .44) { const l = Math.floor(r2[i] * lanes), u = fract(r3[i] * 13.7 + t * sp[l]); ox = sx0 + u * len; oy += Math.sin(u * 9 + l) * 1.5; oa = Math.pow(1 - u, 1.4) * .9; }
+      else if (sd < .03) oa = .3 + .7 * (Math.sin(t * 7 + r3[i] * 30) > .2 ? 1 : 0);
+    };
+    return f;
+  };
+
+  /* Beets&Roots: five pipeline stages that compress from about four minutes to three seconds */
+  const buildPipe = () => {
+    const f = mk(), x0 = Rg.x + Rg.w * .02, Wb = Rg.w * .96, yc = Rg.y + Rg.h * .5, Hb = Rg.h * (mobile ? .34 : .28), segs = 5, gapF = .035, segW = (1 - gapF * (segs - 1)) / segs;
+    for (let i = 0; i < N; i++) {
+      const seg = Math.floor(r2[i] * segs), loc = fract(r2[i] * segs);
+      f.p[i * 2] = x0 + (seg * (segW + gapF) + loc * segW) * Wb;
+      f.p[i * 2 + 1] = yc + (Math.floor(r3[i] * 16) / 15 - .5) * Hb + (seed[i] - .5) * 2;
+      setC(f, i, r2[i] > .9 ? OX : INK, .82);
+    }
+    f.dyn = i => { const seg = Math.floor(r2[i] * segs), loc = fract(r2[i] * segs); ox = x0 + (seg * (segW + gapF) + loc * segW) * Wb * (1 - .955 * q); };
+    return f;
+  };
+
+  /* Cerebo: a Gantt of tours, the plan in grey, execution drawn up to a moving "now" */
+  const buildGantt = () => {
+    const f = mk(), rows = mobile ? 7 : 9, rh = Rg.h * .86 / rows, y0 = Rg.y + Rg.h * .07, x0 = Rg.x + Rg.w * .02, Wt = Rg.w * .96;
+    const g = mulberry(41), T = [];
+    for (let r = 0; r < rows; r++) {
+      const a1 = .02 + g() * .12, b1 = a1 + .22 + g() * .2, a2 = b1 + .05 + g() * .08, b2 = Math.min(.98, a2 + .18 + g() * .22);
+      const late = r === 2 || r === rows - 3;
+      T.push([[a1, b1, late ? .07 : (g() - .5) * .02], [a2, b2, late ? .1 : (g() - .5) * .03], late]);
+    }
+    const nowAt = t => .1 + .88 * fract(t * .045 + .55);
+    const geo = new Float32Array(N * 3);
+    for (let i = 0; i < N; i++) {
+      const sd = seed[i];
+      if (sd < .025) { f.p[i * 2] = x0 + Wt * .5; f.p[i * 2 + 1] = y0 + r2[i] * rows * rh; setC(f, i, OX, .9); continue; }
+      const r = Math.floor(r2[i] * rows), tour = T[r][r3[i] < .5 ? 0 : 1], plan = sd < .45;
+      const u = fract(r2[i] * rows * 7.31 + r3[i] * 3.7);
+      const a = tour[0] + (plan ? 0 : tour[2]), b = tour[1] + (plan ? 0 : tour[2] * 1.4);
+      const xf = a + u * (b - a), yy = y0 + r * rh + (plan ? rh * .18 : rh * .5) + (fract(r3[i] * 51.3) * rh * (plan ? .22 : .26));
+      geo[i * 3] = xf; geo[i * 3 + 1] = yy; geo[i * 3 + 2] = plan ? 0 : 1;
+      f.p[i * 2] = x0 + xf * Wt; f.p[i * 2 + 1] = yy;
+      setC(f, i, plan ? GREY : (T[r][2] ? OX : INK), plan ? .4 : .85);
+    }
+    f.dyn = (i, t) => {
+      const nx = nowAt(t), fade = sstep(.1, .16, nx) * (1 - sstep(.95, .98, nx));
+      if (seed[i] < .025) { ox = x0 + nx * Wt; oa = .9 * fade; return; }
+      if (geo[i * 3 + 2] === 1) oa = geo[i * 3] <= nx ? .85 * fade : 0;
+    };
+    return f;
+  };
+
+  /* Partplay: two waveforms, the professional take and yours over it */
+  const buildWave = () => {
+    const f = mk(), cols = mobile ? 90 : 150, amp = Rg.h * .15, c0 = Rg.y + Rg.h * .3, c1 = Rg.y + Rg.h * .7;
+    for (let i = 0; i < N; i++) {
+      const tr = seed[i] < .55 ? 0 : 1;
+      f.p[i * 2] = Rg.x + Math.floor(r2[i] * cols) / cols * Rg.w; f.p[i * 2 + 1] = tr ? c1 : c0;
+      setC(f, i, tr ? OX : INK, .8);
+    }
+    f.dyn = (i, t) => {
+      const tr = seed[i] < .55 ? 0 : 1, x = Math.floor(r2[i] * cols) / cols, ph = tr ? .35 : 0;
+      const env = (.25 + .75 * Math.abs(Math.sin((x - ph * .1) * 11 + t * 1.6) * Math.cos(x * 27 - t * 1.1 + ph))) * (.55 + .45 * Math.sin(x * 3.3 + 1 + ph));
+      oy = (tr ? c1 : c0) + (r3[i] * 2 - 1) * env * amp;
+    };
+    return f;
+  };
+
+  const build = () => {
+    dpr = Math.min(2, devicePixelRatio || 1);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); gl.viewport(0, 0, cv.width, cv.height);
+    FLEET = buildFleet(); F = [buildPortrait(), buildMap(), buildRack(), buildPipe(), buildGantt(), buildWave()];
+  };
+
+  const offX = new Float32Array(N), offY = new Float32Array(N);
+  let mx = -1e4, my = -1e4, lx = 0, ly = 0, t0 = 0, introDone = reduce;
+  const evalF = (f, i, t) => { ox = f.p[i * 2]; oy = f.p[i * 2 + 1]; oa = f.c[i * 4 + 3]; if (f.dyn) f.dyn(i, t); };
+
+  const frame = now => {
+    const T = reduce ? 99 : (now - t0) / 1000, t = reduce ? 0 : T;
+    readScroll(); paintCopy();
+    let ia = Math.min(NCH - 1, Math.floor(s)), fr = s - ia;
+    if (ia === NCH - 1) fr = 0;
+    const u = reduce ? (fr >= .5 ? 1 : 0) : sstep(.28, .72, fr);
+    const A = F[ia], B = F[Math.min(NCH - 1, ia + 1)];
+    const po = (reduce ? 1 : sstep(1.6, 2.2, T)) * (1 - sstep(.03, .26, s));
+    photo.style.opacity = floor.style.opacity = po.toFixed(3);
+    if (light && !mobile && !reduce) { lx += (mx - lx) * .08; ly += (my - ly) * .08; light.style.transform = `translate3d(${lx.toFixed(1)}px, ${ly.toFixed(1)}px, 0)`; }
+    cap.classList.toggle("on", !reduce && T > .15 && T < 1.1 && s < .1);
+    if (T > .2) stage.classList.add("ready");
+    const pMul = 1 - po * .985, near = !reduce && !mobile && mx > -1e3, repel = near && po < .5, Rr = 90, Rl = 150;
+    let G = 0;
+
+    for (let i = 0; i < N; i++) {
+      evalF(A, i, t);
+      let x = ox, y = oy, a = oa; const i4 = i * 4;
+      let cr = A.c[i4], cg = A.c[i4 + 1], cb = A.c[i4 + 2];
+      if (u > 0 && B !== A) {
+        evalF(B, i, t);
+        const ui = reduce ? u : eio(clamp((u - seed[i] * .34) / .66));
+        const sw = reduce ? 0 : Math.sin(ui * Math.PI) * (50 + r3[i] * 90);
+        x += (ox - x) * ui + Math.sin(seed[i] * 40 + t * .8) * sw;
+        y += (oy - y) * ui + Math.cos(r2[i] * 31 + t) * sw;
+        a += (oa - a) * ui;
+        cr += (B.c[i4] - cr) * ui; cg += (B.c[i4 + 1] - cg) * ui; cb += (B.c[i4 + 2] - cb) * ui;
+      }
+      if (!introDone) {
+        const e = eio(clamp((T - .25 - seed[i] * .55) / 1.05));
+        if (e < 1) {
+          evalF(FLEET, i, t);
+          const sw = Math.sin(e * Math.PI) * (40 + r2[i] * 70), fc = FLEET.c;
+          x = ox + (x - ox) * e + Math.sin(seed[i] * 50) * sw; y = oy + (y - oy) * e + Math.cos(r3[i] * 50) * sw;
+          a = oa + (a - oa) * e;
+          cr = fc[i4] + (cr - fc[i4]) * e; cg = fc[i4 + 1] + (cg - fc[i4 + 1]) * e; cb = fc[i4 + 2] + (cb - fc[i4 + 2]) * e;
+        }
+      }
+      if (near) {
+        const dx = x - mx, dy = y - my, d2 = dx * dx + dy * dy; let tx = 0, ty = 0;
+        if (d2 < Rl * Rl) {
+          const d = Math.sqrt(d2) + .01, w = 1 - d / Rl, tint = w * w * .7;
+          cr += (OX[0] - cr) * tint; cg += (OX[1] - cg) * tint; cb += (OX[2] - cb) * tint; a = Math.min(1, a + tint * .3);
+          if (repel && d < Rr) { const k = 1 - d / Rr, push = k * k * 34; tx = dx / d * push; ty = dy / d * push; }
+        }
+        offX[i] += (tx - offX[i]) * .14; offY[i] += (ty - offY[i]) * .14; x += offX[i]; y += offY[i];
+      }
+      if (cr - cg > .3 && a * pMul > .05) { const g2 = G * 2, g4 = G * 4; GPOS[g2] = x; GPOS[g2 + 1] = y; GCOL[g4] = cr; GCOL[g4 + 1] = cg; GCOL[g4 + 2] = cb; GCOL[g4 + 3] = a * pMul * .2; G++; }
+      POS[i * 2] = x; POS[i * 2 + 1] = y;
+      COL[i4] = cr; COL[i4 + 1] = cg; COL[i4 + 2] = cb; COL[i4 + 3] = a * pMul;
+    }
+    if (T > 3) introDone = true;
+
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform2f(uRes, W, H);
+    gl.uniform1f(uSz, (mobile ? 1.9 : 2.3) * (1 + .3 * (1 - sstep(0, .6, s))) * dpr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, bP); gl.bufferData(gl.ARRAY_BUFFER, POS, gl.DYNAMIC_DRAW);
+    gl.enableVertexAttribArray(aP); gl.vertexAttribPointer(aP, 2, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, bC); gl.bufferData(gl.ARRAY_BUFFER, COL, gl.DYNAMIC_DRAW);
+    gl.enableVertexAttribArray(aC); gl.vertexAttribPointer(aC, 4, gl.FLOAT, false, 0, 0);
+    gl.uniform1f(uSoft, 0);
+    gl.drawArrays(gl.POINTS, 0, N);
+    if (G) { /* glow pass: only the oxide points, larger and soft */
+      gl.uniform1f(uSz, (mobile ? 1.9 : 2.3) * 4 * dpr); gl.uniform1f(uSoft, 1);
+      gl.bindBuffer(gl.ARRAY_BUFFER, bP); gl.bufferData(gl.ARRAY_BUFFER, GPOS.subarray(0, G * 2), gl.DYNAMIC_DRAW); gl.vertexAttribPointer(aP, 2, gl.FLOAT, false, 0, 0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, bC); gl.bufferData(gl.ARRAY_BUFFER, GCOL.subarray(0, G * 4), gl.DYNAMIC_DRAW); gl.vertexAttribPointer(aC, 4, gl.FLOAT, false, 0, 0);
+      gl.drawArrays(gl.POINTS, 0, G);
+    }
+  };
+
+  let raf = 0, visible = true;
+  const loop = now => { raf = 0; if (!F.length) return; frame(now); if (visible && !reduce) raf = requestAnimationFrame(loop); };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) kick(); }).observe(stage);
+  addEventListener("scroll", () => { if (reduce) kick(); }, { passive: true });
+  let lastW = 0, lastH = 0;
+  addEventListener("resize", () => {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    if (w === lastW && Math.abs(h - lastH) < 120) return;
+    lastW = w; lastH = h; layout(); build(); kick();
+  });
+  addEventListener("pointermove", e => { if (e.pointerType !== "mouse") return; if (mx < -1e3) { lx = e.clientX; ly = e.clientY; light && light.classList.add("on"); } mx = e.clientX; my = e.clientY; }, { passive: true });
+  document.addEventListener("pointerleave", () => { mx = my = -1e4; light && light.classList.remove("on"); });
+
+  const img = new Image(); img.src = "assets/hero/stool-sample.webp";
+  const start = () => {
+    layout(); lastW = W; lastH = H;
+    try {
+      const c = document.createElement("canvas"); c.width = img.naturalWidth; c.height = img.naturalHeight;
+      const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(img, 0, 0);
+      const d = x.getImageData(0, 0, c.width, c.height).data, px = [];
+      for (let y = 0; y < c.height; y++) for (let xx = 0; xx < c.width; xx++) { const k = (y * c.width + xx) * 4; if (d[k + 3] > 170) px.push(xx, y, d[k] / 255, d[k + 1] / 255, d[k + 2] / 255); }
+      sample = px.length ? { w: c.width, h: c.height, px } : null;
+    } catch (e) { sample = null; }
+    build(); t0 = performance.now(); kick();
+  };
+  img.decode().then(start, start);
+})();
+</script>
+</body>
+</html>

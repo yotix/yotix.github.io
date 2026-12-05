@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" role="img" aria-labelledby="ic-t ic-d" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace">
+  <title id="ic-t">Inno2grid control plane, the autonomy problem</title>
+  <desc id="ic-d">A single control-plane node fans an assignment, a window and a stated reason out to many edge nodes; one node goes offline and its local cache keeps serving, so edge and cloud stop drifting.</desc>
+  <g fill="none" stroke="#101214" stroke-width="2">
+    <!-- control plane node -->
+    <rect x="380" y="72" width="240" height="84" fill="#FBF8F2"/>
+    <text x="500" y="104" font-size="16" fill="#101214" stroke="none" text-anchor="middle">control plane</text>
+    <text x="500" y="130" font-size="13" fill="#55585B" stroke="none" text-anchor="middle">assignment · window · reason</text>
+
+    <!-- fan lines to edge nodes -->
+    <g stroke="#55585B" stroke-width="1.5">
+      <line x1="440" y1="156" x2="150" y2="360"/>
+      <line x1="460" y1="156" x2="300" y2="360"/>
+      <line x1="500" y1="156" x2="470" y2="360"/>
+      <line x1="540" y1="156" x2="640" y2="360"/>
+      <line x1="560" y1="156" x2="800" y2="360"/>
+      <line x1="580" y1="156" x2="910" y2="360"/>
+    </g>
+    <text x="500" y="204" font-size="14" fill="#55585B" stroke="none" text-anchor="middle">rules fanned to every gateway</text>
+
+    <!-- edge nodes -->
+    <g>
+      <circle cx="150" cy="384" r="30"/>
+      <circle cx="300" cy="384" r="30"/>
+      <circle cx="470" cy="384" r="30"/>
+      <circle cx="640" cy="384" r="30"/>
+      <!-- offline node (accent) -->
+      <circle cx="800" cy="384" r="30" stroke="#A94A28"/>
+      <circle cx="910" cy="384" r="30"/>
+    </g>
+    <text x="150" y="440" font-size="13" fill="#55585B" stroke="none" text-anchor="middle">gateway</text>
+    <text x="300" y="440" font-size="13" fill="#55585B" stroke="none" text-anchor="middle">gateway</text>
+    <text x="470" y="440" font-size="13" fill="#55585B" stroke="none" text-anchor="middle">gateway</text>
+    <text x="640" y="440" font-size="13" fill="#55585B" stroke="none" text-anchor="middle">gateway</text>
+    <text x="910" y="440" font-size="13" fill="#55585B" stroke="none" text-anchor="middle">gateway</text>
+
+    <!-- offline node: local cache loop keeps it serving -->
+    <g>
+      <circle cx="800" cy="384" r="30" fill="#A94A28" stroke="#A94A28" opacity="0.14"/>
+      <path d="M800 384 m-16 0 a16 16 0 1 1 32 0 a16 16 0 1 1 -32 0" fill="none" stroke="#A94A28" stroke-width="2" stroke-dasharray="4 4"/>
+      <text x="800" y="389" font-size="11" fill="#A94A28" stroke="none" text-anchor="middle">cache</text>
+      <!-- the rule that would have come from the cloud is cut -->
+      <line x1="560" y1="156" x2="786" y2="362" stroke="#A94A28" stroke-width="1.5" stroke-dasharray="6 6"/>
+      <text x="884" y="470" font-size="14" fill="#A94A28" stroke="none">offline · local cache keeps it serving</text>
+    </g>
+
+    <text x="48" y="528" font-size="16" fill="#55585B" stroke="none">edge and cloud stop drifting, even with a node offline</text>
+  </g>
+</svg>

@@ -25,6 +25,11 @@
 @font-face { font-family:'Geist Mono'; font-style:normal; font-weight:500; font-display:swap; src:url("../fonts/geist-mono-500-latin-ext.woff2") format('woff2'); unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
 @font-face { font-family:'Geist Mono'; font-style:normal; font-weight:500; font-display:swap; src:url("../fonts/geist-mono-500-latin.woff2") format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
 
+/* Newsreader (SIL OFL 1.1, fonts/newsreader-OFL.txt): the serif for devices without Iowan Old Style. */
+@font-face { font-family:'Newsreader'; font-style:normal; font-weight:400; font-display:swap; src:url("../fonts/newsreader-latin-400-normal.woff2") format('woff2'); }
+@font-face { font-family:'Newsreader'; font-style:normal; font-weight:600; font-display:swap; src:url("../fonts/newsreader-latin-600-normal.woff2") format('woff2'); }
+@font-face { font-family:'Newsreader'; font-style:italic; font-weight:500; font-display:swap; src:url("../fonts/newsreader-latin-500-italic.woff2") format('woff2'); }
+
 /* ── Oxide Ledger ─────────────────────────────────────────────────────── */
 :root {
   --paper: #F4F1EA;
@@ -34,7 +39,7 @@
   --hair: #DAD5CB;
   --oxide: #A94A28;
   --slate: #2E4A52;
-  --serif: 'Iowan Old Style', Palatino, Georgia, 'Times New Roman', serif;
+  --serif: 'Iowan Old Style', 'Newsreader', Palatino, Georgia, 'Times New Roman', serif;
   --sans: 'Inter Tight', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
@@ -62,6 +67,7 @@ a:active { color: var(--oxide); }
 .spine { position: sticky; top: 0; align-self: start; min-height: 100vh; padding: 44px 0 32px; border-right: 1px solid var(--hair); }
 .spine-name { display: block; font-family: var(--serif); font-weight: 600; font-size: 21px; letter-spacing: -0.01em; line-height: 1.2; color: var(--ink); text-decoration: none; }
 .spine-role { margin: 8px 0 24px; font-family: var(--sans); font-size: 13.5px; color: var(--inksoft); max-width: 19ch; }
+.spine-open { display: block; margin-top: 10px; font-size: 12.5px; line-height: 1.45; }
 .spine-nav { display: flex; flex-direction: column; gap: 8px; padding-bottom: 24px; border-bottom: 1px solid var(--hair); }
 .spine-nav a { font-family: var(--sans); font-size: 13.5px; color: var(--inksoft); text-decoration: none; }
 .spine-nav a:hover { color: var(--ink); }
@@ -228,3 +234,120 @@ a:active { color: var(--oxide); }
   .rv { opacity: 1; transform: none; transition: none; }
   * { animation: none !important; transition: none !important; }
 }
+
+/* ══ Refresh, Dec 2026: top bar, wider measure, larger type, shared footer ══
+   Same palette and fonts as the Oxide Ledger; the sticky spine is replaced by a
+   top bar that matches the home page, and the content column gets the full width. */
+:root { --gut: clamp(20px, 3.4vw, 52px); --ease: cubic-bezier(.19, 1, .22, 1); }
+::selection { background: var(--oxide); color: var(--paper); }
+
+/* Bar */
+.bar { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 28px;
+       padding: 18px var(--gut); background: var(--paper); border-bottom: 1px solid transparent; transition: border-color .3s; }
+.bar.is-stuck { border-bottom-color: var(--hair); }
+.bar.on-stage { position: fixed; inset: 0 0 auto 0; background: transparent; }
+.mark { font: 600 17px/1 var(--serif); letter-spacing: -.01em; color: var(--ink); text-decoration: none; margin-right: auto; white-space: nowrap; }
+.bar-nav { display: flex; gap: 24px; }
+.bar-nav a { font-size: 14px; line-height: 1; color: var(--inksoft); text-decoration: none; padding: 6px 0; border-bottom: 1px solid transparent; transition: color .25s, border-color .25s; }
+.bar-nav a:hover { color: var(--ink); }
+.bar-nav a.is-on { color: var(--ink); border-bottom-color: var(--oxide); }
+.status { display: inline-flex; align-items: center; gap: 9px; padding: 8px 13px; border: 1px solid var(--hair); background: var(--sheet);
+          font-family: var(--mono); font-size: 12px; line-height: 1; color: var(--ink); text-decoration: none; white-space: nowrap; transition: border-color .25s; }
+.status:hover { border-color: var(--oxide); }
+.status i { width: 7px; height: 7px; border-radius: 50%; background: var(--oxide); animation: ping 2.4s var(--ease) infinite; }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(169,74,40,.45); } 70%, 100% { box-shadow: 0 0 0 9px rgba(169,74,40,0); } }
+
+/* Shell: one column, full measure */
+.shell { display: block; max-width: 1240px; margin: 0 auto; padding: 0 var(--gut); }
+.page { min-width: 0; padding: clamp(40px, 7vh, 88px) 0 0; }
+.scrollbar { position: fixed; top: 0; left: 0; right: 0; z-index: 40; height: 2px; margin: 0; }
+
+/* Larger type, same roles */
+.hero { gap: 0 64px; padding-bottom: 48px; }
+.hero-eyebrow { margin-bottom: 20px; }
+.hero-name { font-size: clamp(48px, 7.4vw, 112px); line-height: .92; letter-spacing: -.045em; margin-bottom: 30px; }
+.hero-lede { font-size: 19px; line-height: 1.6; }
+.case-head { max-width: none; padding-bottom: 48px; }
+.case-title { font-size: clamp(40px, 5.6vw, 84px); line-height: .96; letter-spacing: -.04em; margin: 18px 0 28px; max-width: 16ch; }
+.case-lede { font-size: 19px; max-width: 64ch; }
+.case .sect { max-width: none; }
+.case .sect-prose .case-body, .case .sect-prose .sect-head { max-width: 72ch; }
+.sect { padding: 56px 0; }
+.sect-head { margin-bottom: 28px; }
+.t-h2 { font-size: clamp(28px, 3.3vw, 46px); line-height: 1.02; letter-spacing: -.03em; }
+.stat-val { font-size: clamp(30px, 3.6vw, 52px); letter-spacing: -.03em; }
+.statgrid .stat-val { font-size: clamp(24px, 2.4vw, 34px); }
+.ledger { border-top: 1px solid var(--ink); }
+.ledger-row { position: relative; padding: 26px 40px 26px 0; transition: background .3s; }
+.ledger-row:hover { background: transparent; }
+.ledger-title { font-size: clamp(24px, 2.4vw, 34px); letter-spacing: -.03em; line-height: 1.05; margin-bottom: 10px; transition: color .3s, transform .6s var(--ease); }
+.ledger-row:hover .ledger-title { transform: translateX(10px); }
+.ledger-row::after { content: "→"; position: absolute; right: 4px; top: 28px; font: 400 20px/1 var(--sans); color: var(--oxide); opacity: 0; transform: translateX(-10px); transition: opacity .4s, transform .5s var(--ease); }
+.ledger-row:hover::after { opacity: 1; transform: none; }
+.def dt { font-size: 20px; }
+.tl-body h3, .writing-title { font-size: 23px; letter-spacing: -.02em; }
+.next-name { font-size: clamp(28px, 3vw, 40px); letter-spacing: -.03em; }
+.quote p { font-size: clamp(22px, 2.6vw, 32px); }
+.fig-frame { margin-top: 32px; }
+.contact-mail { font-size: clamp(32px, 5vw, 72px); letter-spacing: -.035em; }
+
+/* Reveal: transform only, as before, a little longer */
+.rv { transform: translateY(18px); transition: transform .9s var(--ease); }
+.rv-in { transform: none; }
+
+/* Shared footer */
+.site-foot { margin-top: 72px; padding: 72px 0 28px; border-top: 1px solid var(--ink); }
+.sf-cta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); gap: 32px 64px; align-items: end; }
+.sf-big { font: 600 clamp(56px, 10vw, 156px)/.84 var(--serif); letter-spacing: -.055em; color: var(--ink); text-decoration: none; transition: color .3s; }
+.sf-big:hover { color: var(--oxide); }
+.sf-side p { margin: 0 0 18px; font-size: 15.5px; line-height: 1.55; color: var(--inksoft); }
+.cta { display: inline-block; font: 500 15px/1 var(--sans); color: var(--ink); text-decoration: none; padding-bottom: 6px; border-bottom: 1px solid currentColor; transition: color .3s; }
+.cta.primary { color: var(--oxide); }
+.cta:hover { color: var(--ink); }
+.sf-meta { display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--hair); color: var(--inksoft); }
+.sf-meta a { color: inherit; text-decoration: none; }
+.sf-meta a:hover { color: var(--oxide); }
+.sf-meta .clock { font-size: inherit; }
+
+@media (max-width: 980px) {
+  .bar { flex-wrap: wrap; row-gap: 12px; padding: 14px var(--gut) 0; }
+  .bar-nav { order: 3; width: 100%; gap: 20px; overflow-x: auto; scrollbar-width: none; padding-bottom: 10px; }
+  .bar-nav::-webkit-scrollbar { display: none; }
+  .shell { padding: 0 var(--gut); }
+  .page { padding-top: 32px; }
+  .hero { gap: 28px; }
+  .sect { padding: 40px 0; }
+  .ledger-row { padding-right: 8px; }
+  .ledger-row::after { display: none; }
+  .sf-cta { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .status span { display: none; }
+  .status { padding: 8px; }
+  .hero-name { font-size: clamp(44px, 13vw, 60px); }
+  .case-title { font-size: clamp(36px, 10.5vw, 52px); }
+  .hero-lede, .case-lede { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rv { transform: none; transition: none; }
+}
+
+/* Approach cards: the old shell column rule no longer applies to them. */
+.cols .col { padding: 0; }
+.cols .col h3 { font-size: 22px; letter-spacing: -.02em; }
+
+/* ══ Dec 2026, part 2: page transitions, paper grain, hover previews ══ */
+@view-transition { navigation: auto; }
+.bar { view-transition-name: site-bar; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .32s; animation-timing-function: ease; }
+body::before { content: ""; position: fixed; inset: 0; z-index: 100; pointer-events: none; opacity: .055;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.06 0 0 0 0 0.07 0 0 0 0 0.08 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.peek { position: fixed; left: 0; top: 0; z-index: 60; width: 340px; padding: 10px; background: var(--sheet); border: 1px solid var(--hair);
+        pointer-events: none; opacity: 0; transition: opacity .25s ease; will-change: transform, opacity; }
+.peek.on { opacity: 1; }
+.peek img { display: block; width: 100%; height: 200px; object-fit: contain; transform: scale(.96); transition: transform .5s var(--ease); }
+.peek.on img { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
+@media print { body::before, .peek { display: none; } }
