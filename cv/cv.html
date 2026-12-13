@@ -28,7 +28,7 @@
     --sans: 'Inter Tight', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   }
-  @page { size: A4; margin: 14mm 16mm; }
+  @page { size: A4; margin: 11mm 16mm; }
   html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body {
     font-family: var(--sans);
@@ -47,7 +47,7 @@
   .contact a { color: inherit; text-decoration: none; }
   h2 {
     font-size: 9.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em;
-    color: var(--oxide); border-bottom: 1px solid var(--hair); padding-bottom: 2px; margin: 13px 0 7px;
+    color: var(--oxide); border-bottom: 1px solid var(--hair); padding-bottom: 2px; margin: 10px 0 6px;
   }
   p { margin: 0 0 4px; }
   .job { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin: 8px 0 2px; break-after: avoid; }
@@ -78,15 +78,15 @@
 
   <section>
     <h2>Summary</h2>
-    <p>Platform lead with eleven years of shipping software, from frontend to infrastructure. Since 2022 I have led the cloud platform for distributed renewable energy sites in Germany at Inno2grid, a Schneider Electric company, improving its architecture and working on the product from idea to production: telemetry, identity and control-plane systems in Go on AWS and Azure, serving over 10,000 edge gateways. Alongside that I run a self-hosted LLM inference stack and agent tooling. Looking for a platform lead or staff platform role in cloud and AI infrastructure.</p>
+    <p>Platform lead with eleven years of shipping software, from frontend to infrastructure. Since 2022 I have led the cloud platform for distributed renewable energy sites in Germany at Inno2grid, a Schneider Electric company, improving its architecture and working on the product from idea to production: telemetry, identity and control-plane systems in Go on AWS and Azure, serving over 10,000 edge gateways. Alongside that I run my own LLM inference stack: a self-hosted 27B model serving six coding agents, with a gateway and MCP tool servers I built around it. Looking for a platform lead or staff platform role in cloud and AI infrastructure.</p>
   </section>
 
   <section>
     <h2>Skills</h2>
+    <p class="skill"><b>AI infrastructure:</b> LLM inference and serving (vLLM, SGLang), quantised models, speculative decoding, prefix caching, LLM gateways, Model Context Protocol (MCP) servers, coding agents, benchmarking, FastAPI</p>
     <p class="skill"><b>Languages:</b> Go, Python, JavaScript (React, Node.js), Swift, Kotlin</p>
     <p class="skill"><b>Cloud and infrastructure:</b> AWS, Azure, Kubernetes, Helm, Docker, Nginx, Sentry, Benthos, REST APIs, gRPC, microservices, Git</p>
     <p class="skill"><b>Databases and caching:</b> InfluxDB, PostgreSQL, Microsoft SQL Server, Redis</p>
-    <p class="skill"><b>AI infrastructure:</b> vLLM, SGLang, LLM serving and tuning, MCP servers, agent tooling, FastAPI</p>
     <p class="skill"><b>Domains:</b> Edge-to-cloud services, Modbus device configuration, telemetry ingest, IAM, control planes, energy systems, deployment pipelines</p>
     <!-- TODO(yogesh): Terraform? CI/CD tool? Add once confirmed. -->
   </section>
@@ -150,11 +150,12 @@
 
   <section>
     <h2>Selected Projects</h2>
-    <div class="job"><h3>AI infrastructure <span class="org">&middot; independent</span></h3><span class="dates">2025 &ndash; 2026</span></div>
+    <div class="job"><h3>AI infrastructure <span class="org">&middot; independent</span></h3><span class="dates">2025 &ndash; Present</span></div>
     <ul>
-      <li>Run a self-hosted LLM inference stack on NVIDIA DGX Spark hardware with vLLM and SGLang, tuned to run six concurrent coding agents at 201k-token context on a 4-bit 27B-parameter Qwen model with speculative decoding, at about 105 tokens/s combined decode throughput.</li>
-      <li>Built a FastAPI proxy that translates Anthropic API calls to OpenAI-compatible backends, with token budgeting, tool-call deduplication and stream-stall detection.</li>
-      <li>Deploy MCP servers and agent harnesses with Docker Compose behind a private mesh VPN; building a Go backend and Swift iOS apps with local coding agents.</li>
+      <li>Run a self-hosted LLM inference stack on NVIDIA DGX Spark hardware with vLLM and SGLang, tuned to serve six concurrent coding agents at 201k-token context on a 4-bit 27B-parameter model with speculative decoding.</li>
+      <li>Benchmarked it under load: about 105 tokens/s combined across six agents on short prompts, and measured how long uncached prompts move the bottleneck to prefill.</li>
+      <li>Built an LLM gateway in Python (FastAPI) that translates Anthropic API calls to OpenAI-compatible backends, with token budgeting, tool-call deduplication and stream-stall detection.</li>
+      <li>Run MCP tool servers and scheduled agents with Docker Compose behind a private mesh VPN, and build iOS apps and a Go backend with coding agents as my daily workflow.</li>
     </ul>
   </section>
 
