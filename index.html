@@ -49,7 +49,12 @@
 
 .ch { position: absolute; z-index: 4; left: var(--gut); bottom: clamp(32px, 10svh, 110px); width: min(41vw, 540px); margin: 0; will-change: transform, opacity; }
 .js .ch { opacity: 0; visibility: hidden; }
-.ch .idx { color: var(--oxide); margin: 0 0 14px; }
+.ch .idx { color: var(--accent); margin: 0 0 14px; }
+.ch[data-i="2"] { --accent: #3D6478; }
+.ch[data-i="3"] { --accent: #5F6C3E; }
+.ch[data-i="4"] { --accent: #33505A; }
+.ch[data-i="5"] { --accent: #6D4A61; }
+.ch h2 a:hover { color: var(--accent); }
 .ch h2 { font: 600 clamp(40px, 5.2vw, 84px)/.92 var(--serif); letter-spacing: -.04em; margin: 0 0 26px; }
 .ch h2 a { color: inherit; text-decoration: none; transition: color .3s; }
 .ch h2 a:hover { color: var(--oxide); }
@@ -199,6 +204,8 @@ html:not(.js) .ch { position: relative; left: auto; bottom: auto; width: auto; m
         <button type="button" data-go="4"><span>Cerebo</span><i></i></button>
         <button type="button" data-go="5"><span>Partplay</span><i></i></button>
       </nav>
+
+      <div class="stage-chips" aria-hidden="true"></div>
     </div>
   </section>
 
@@ -281,6 +288,26 @@ html:not(.js) .ch { position: relative; left: auto; bottom: auto; width: auto; m
     };
     requestAnimationFrame(step);
   };
+  /* Stage chips: the current chapter's stack, synced to the copy (Lindqvist's badges) */
+  const chipBox = document.querySelector(".stage-chips");
+  const CHIPS = {
+    1: ["Go", "Telemetry", "Shared IAM", "Control plane", "AWS + Azure"],
+    2: ["DGX Spark", "vLLM", "SGLang", "API proxy", "MCP"],
+    3: ["4:00 → 3 s", "Zero downtime", "Sentry → Jira"],
+    4: ["Motion Track", "Live fleet", "Gantt timeline", "Planned vs execution"],
+    5: ["Web + iOS + Android", "Play along", "Record over it", "Team of 10+"]
+  };
+  let chipCh = -1, chipTimer = 0;
+  const setChips = k => {
+    if (!chipBox || k === chipCh) return;
+    chipCh = k;
+    chipBox.classList.remove("on");
+    clearTimeout(chipTimer);
+    chipTimer = setTimeout(() => {
+      chipBox.innerHTML = (CHIPS[k] || []).map(t => '<span class="stage-chip">' + t + "</span>").join("");
+      chipBox.classList.toggle("on", k > 0);
+    }, 280);
+  };
   const paintCopy = () => {
     const on = Math.round(s);
     chs.forEach((el, k) => {
@@ -290,6 +317,7 @@ html:not(.js) .ch { position: relative; left: auto; bottom: auto; width: auto; m
       el.classList.toggle("on", k === on);
     });
     rail.forEach((b, k) => { b.classList.toggle("on", k === on); b.setAttribute("aria-current", k === on ? "step" : "false"); });
+    setChips(on);
     if (clock) { const sec = Math.round(240 - 237 * q); clock.textContent = `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`; }
     const cnt = COUNTS[on];
     if (cnt && !counted.has(on) && !reduce) { counted.add(on); const el = chs[on] && chs[on].querySelector(".metric b"); if (el) runCount(cnt, el); }
@@ -611,7 +639,50 @@ html:not(.js) .ch { position: relative; left: auto; bottom: auto; width: auto; m
   if (img.complete && img.naturalWidth) start();
   else if (img.decode) img.decode().then(start, start);
   setTimeout(start, 2500);
+
+  /* Type-motion: the name's letters lean toward the pointer (Lindqvist's signature) */
+  const nm = document.querySelector(".ch0 .nm");
+  if (nm && !reduce && !mobile && matchMedia("(pointer: fine)").matches) {
+    const words = nm.textContent.split(" ");
+    nm.textContent = "";
+    const letters = [];
+    words.forEach((w, wi) => {
+      const ws = document.createElement("span");
+      ws.style.display = "inline-block";
+      for (const c of w) {
+        const ls = document.createElement("span");
+        ls.textContent = c;
+        ls.style.display = "inline-block";
+        ls.style.willChange = "transform";
+        ws.appendChild(ls);
+        letters.push(ls);
+      }
+      nm.appendChild(ws);
+      if (wi < words.length - 1) nm.appendChild(document.createTextNode(" "));
+    });
+    let cen = letters.map(() => [0, 0]);
+    const cx = letters.map(() => 0), cy = letters.map(() => 0);
+    const tx = letters.map(() => 0), ty = letters.map(() => 0);
+    const measure = () => { cen = letters.map(el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }); };
+    measure();
+    setTimeout(measure, 1400); /* after the intro stagger settles */
+    addEventListener("resize", measure);
+    let nmx = -1e4, nmy = -1e4;
+    addEventListener("pointermove", e => { if (e.pointerType === "mouse") { nmx = e.clientX; nmy = e.clientY; } }, { passive: true });
+    const tick = () => {
+      for (let i = 0; i < letters.length; i++) {
+        const dx = nmx - cen[i][0], dy = nmy - cen[i][1], d = Math.hypot(dx, dy) || 1;
+        if (d < 150) { const f = 1 - d / 150, pl = f * f * 7; tx[i] = dx / d * pl; ty[i] = dy / d * pl; }
+        else { tx[i] = 0; ty[i] = 0; }
+        cx[i] += (tx[i] - cx[i]) * .14; cy[i] += (ty[i] - cy[i]) * .14;
+        letters[i].style.transform = `translate3d(${cx[i].toFixed(2)}px,${cy[i].toFixed(2)}px,0)`;
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
 })();
 </script>
+<script src="assets/reticle.js" defer></script>
 </body>
 </html>

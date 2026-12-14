@@ -356,3 +356,68 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 100; pointer-eve
   @view-transition { navigation: none; }
 }
 @media print { body::before, .peek { display: none; } }
+
+
+/* ══════════════════════════════════════════════════════════════════════
+   FIELD SYSTEM (Dec 2026) — Anchor × Lindqvist signatures on the Oxide Ledger.
+   Per-work accents, blur-to-sharp reveals, cursor reticle, stage chips.
+   Every effect is additive: no-JS, reduced-motion and print stay safe.
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* Accent slot: pages and rows retint through --accent; oxide stays the default */
+:root { --accent: var(--oxide); }
+body[data-accent="steel"] { --accent: #3D6478; }
+body[data-accent="moss"]  { --accent: #5F6C3E; }
+body[data-accent="slate"] { --accent: #33505A; }
+body[data-accent="plum"]  { --accent: #6D4A61; }
+::selection { background: var(--accent); color: var(--paper); }
+.scrollbar { background: var(--accent); }
+
+/* Eyebrow becomes a metadata pill (Anchor's OPERATIONAL INTELLIGENCE badge) */
+.hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--accent);
+  border: 1px solid var(--hair); background: var(--sheet); border-radius: 999px; padding: 7px 14px; }
+.hero-eyebrow::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); flex: none; }
+
+/* Blur-to-sharp reveals (Anchor), scoped to JS so no-JS never sees a blurred page */
+html.js .rv { transition: transform .9s var(--ease), filter .8s var(--ease), opacity .9s var(--ease); }
+html.js .rv.case-title, html.js .rv.hero-eyebrow, html.js .rv.hero-name,
+html.js .rv.writing-title, html.js .rv.t-h2 { filter: blur(7px); }
+html.js .rv.rv-in { filter: blur(0); }
+
+/* Per-work accent on the ledger: each row tints its own hover + selection */
+.ledger-row[data-accent="steel"] { --accent: #3D6478; }
+.ledger-row[data-accent="moss"]  { --accent: #5F6C3E; }
+.ledger-row[data-accent="slate"] { --accent: #33505A; }
+.ledger-row[data-accent="plum"]  { --accent: #6D4A61; }
+.ledger-row:hover .ledger-title { color: var(--accent); }
+
+/* Cursor reticle (Anchor): dot tracks exactly, ring lags; grows over targets */
+.reticle { position: fixed; inset: 0; z-index: 200; pointer-events: none; opacity: 0; transition: opacity .3s ease; }
+.reticle.on { opacity: 1; }
+.ret-dot, .ret-ring { position: absolute; left: 0; top: 0; border-radius: 50%; will-change: transform; }
+.ret-dot { width: 4px; height: 4px; margin: -2px 0 0 -2px; background: var(--accent); transition: opacity .2s ease; }
+.ret-ring { width: 30px; height: 30px; margin: -15px 0 0 -15px; border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
+  transition: width .25s var(--ease), height .25s var(--ease), margin .25s var(--ease); }
+.reticle.hot .ret-ring { width: 48px; height: 48px; margin: -24px 0 0 -24px; }
+.reticle.hot .ret-dot { opacity: 0; }
+.reticle.down .ret-ring { width: 22px; height: 22px; margin: -11px 0 0 -11px; }
+body.reticle-on, body.reticle-on a, body.reticle-on button { cursor: none; }
+@media (pointer: coarse) { .reticle { display: none; } }
+
+/* Stage chips (Lindqvist): the current chapter's stack, synced to the copy */
+.stage-chips { position: absolute; z-index: 5; left: var(--gut); top: clamp(72px, 11svh, 120px);
+  display: flex; gap: 8px; flex-wrap: wrap; max-width: min(52vw, 620px); pointer-events: none;
+  opacity: 0; transform: translateY(-6px); transition: opacity .45s ease, transform .45s var(--ease); }
+.stage-chips.on { opacity: 1; transform: none; }
+.stage-chip { font-family: var(--mono); font-size: 10.5px; line-height: 1; letter-spacing: .07em; text-transform: uppercase;
+  color: var(--inksoft); border: 1px solid var(--hair); background: color-mix(in srgb, var(--sheet) 85%, transparent);
+  padding: 6px 10px; border-radius: 999px; white-space: nowrap; }
+@media (max-width: 860px) { .stage-chips { display: none; } }
+
+/* Safety: reduced motion drops the blur and chip transition; print hides the reticle */
+@media (prefers-reduced-motion: reduce) {
+  html.js .rv.case-title, html.js .rv.hero-eyebrow, html.js .rv.hero-name,
+  html.js .rv.writing-title, html.js .rv.t-h2 { filter: none; }
+  .stage-chips { transition: none; }
+}
+@media print { .reticle { display: none; } }
