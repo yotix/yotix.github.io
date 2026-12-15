@@ -6,7 +6,7 @@
 <title>Yogesh Bhardwaj, Platform Lead for Cloud and AI Infrastructure, Berlin</title>
 <meta name="description" content="Platform lead for cloud and AI infrastructure, Berlin. Eleven years of shipping: telemetry, identity and control-plane backbones for German energy, self-hosted LLM inference and agent tooling, and the interfaces on top.">
 <link rel="canonical" href="https://yog.uno/">
-<meta name="theme-color" content="#F4F1EA">
+<meta name="theme-color" content="#06070A">
 <link rel="icon" href="favicon.ico">
 <link rel="manifest" href="manifest.json">
 <meta property="og:type" content="website">
@@ -27,20 +27,25 @@
 <script>document.documentElement.classList.add("js");if(location.hash.charAt(0)==="#"&&location.hash.charAt(1)==="/"){location.replace(location.hash.slice(1)+location.search);}</script>
 <style>
 /* ── Home: one sticky stage, six chapters, 10,000 points ─────────────── */
-.bar.on-stage.is-solid { background: var(--paper); border-bottom-color: var(--hair); }
+.bar.on-stage.is-solid { background: rgba(14,17,22,.82); border-color: var(--hair2); }
 .story { position: relative; height: 600svh; }
 .stage { position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: hidden;
-         background: radial-gradient(55% 65% at 70% 60%, #FCFAF5 0%, var(--paper) 70%); }
+         background: radial-gradient(58% 68% at 64% 40%, #0C1322 0%, #080A11 52%, var(--paper) 100%); }
+/* Concentric rings (Anchor): thin circles fading outward from the vortex */
+.stage::before { content: ""; position: absolute; inset: -25%; z-index: 0; pointer-events: none;
+  background: repeating-radial-gradient(circle at 64% 42%, rgba(255,255,255,0) 0 86px, rgba(255,255,255,.05) 86px 87px);
+  -webkit-mask-image: radial-gradient(circle at 64% 42%, #000 8%, rgba(0,0,0,.5) 45%, transparent 72%);
+  mask-image: radial-gradient(circle at 64% 42%, #000 8%, rgba(0,0,0,.5) 45%, transparent 72%); }
 #pc { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; display: block; }
 .photo { position: absolute; z-index: 2; left: 0; top: 0; width: 100px; height: auto; pointer-events: none;
-         filter: drop-shadow(0 12px 18px rgba(16,18,20,.07)); will-change: opacity; }
+         filter: drop-shadow(0 18px 30px rgba(0,0,0,.6)); will-change: opacity; }
 .js .photo, .js .floor { opacity: 0; }
 /* Contact shadow so the stool sits on the paper instead of floating */
 .floor { position: absolute; z-index: 1; left: 0; top: 0; width: 100px; height: 30px; pointer-events: none; will-change: opacity;
-         background: radial-gradient(closest-side, rgba(16,18,20,.26), rgba(16,18,20,.10) 55%, rgba(16,18,20,0)); }
+         background: radial-gradient(closest-side, rgba(46,125,246,.26), rgba(46,125,246,.07) 55%, rgba(46,125,246,0)); }
 /* A warm patch of light that follows the pointer: one composited layer, moved with transform only */
 .light { position: absolute; z-index: 0; left: 0; top: 0; width: 1100px; height: 1100px; margin: -550px 0 0 -550px; pointer-events: none;
-         background: radial-gradient(closest-side, rgba(255,251,242,.95), rgba(255,248,234,.55) 45%, rgba(255,248,234,0)); opacity: 0; transition: opacity 1.2s ease; will-change: transform; }
+         background: radial-gradient(closest-side, rgba(120,170,255,.13), rgba(90,150,255,.05) 45%, rgba(90,150,255,0)); opacity: 0; transition: opacity 1.2s ease; will-change: transform; }
 .light.on { opacity: 1; }
 @media (hover: none), (prefers-reduced-motion: reduce) { .light { display: none; } }
 .intro-cap { position: absolute; z-index: 4; right: var(--gut); bottom: clamp(28px, 7svh, 72px); text-align: right; max-width: 30ch; margin: 0; opacity: 0; transition: opacity .8s ease; }
@@ -50,32 +55,32 @@
 .ch { position: absolute; z-index: 4; left: var(--gut); bottom: clamp(32px, 10svh, 110px); width: min(41vw, 540px); margin: 0; will-change: transform, opacity; }
 .js .ch { opacity: 0; visibility: hidden; }
 .ch .idx { color: var(--accent); margin: 0 0 14px; }
-.ch[data-i="2"] { --accent: #3D6478; }
-.ch[data-i="3"] { --accent: #5F6C3E; }
-.ch[data-i="4"] { --accent: #33505A; }
-.ch[data-i="5"] { --accent: #6D4A61; }
+.ch[data-i="2"] { --accent: #6FB7FF; }
+.ch[data-i="3"] { --accent: #43D9A3; }
+.ch[data-i="4"] { --accent: #A78BFA; }
+.ch[data-i="5"] { --accent: #F04EF7; }
 .ch h2 a:hover { color: var(--accent); }
-.ch h2 { font: 600 clamp(40px, 5.2vw, 84px)/.92 var(--serif); letter-spacing: -.04em; margin: 0 0 26px; }
+.ch h2 { font: 500 clamp(40px, 5.2vw, 84px)/.92 var(--serif); letter-spacing: -.05em; margin: 0 0 26px; }
 .ch h2 a { color: inherit; text-decoration: none; transition: color .3s; }
 .ch h2 a:hover { color: var(--oxide); }
-.ch .metric { display: flex; align-items: baseline; gap: 16px; margin: 0 0 18px; padding: 16px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--hair); }
-.ch .metric b { font: 600 clamp(34px, 3.4vw, 52px)/1 var(--serif); letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ch .metric { display: flex; align-items: baseline; gap: 16px; margin: 0 0 18px; padding: 16px 0; border-top: 1px solid var(--hair2); border-bottom: 1px solid var(--hair); }
+.ch .metric b { font: 500 clamp(34px, 3.4vw, 52px)/1 var(--serif); letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ch .metric span { font-size: 14px; color: var(--inksoft); line-height: 1.35; }
 .ch p.d { color: var(--inksoft); margin: 0 0 16px; max-width: 46ch; line-height: 1.6; }
 .ch .role { margin: 0; display: flex; gap: 18px; align-items: baseline; flex-wrap: wrap; }
-.ch .role a { color: var(--oxide); text-decoration: none; }
+.ch .role a { color: var(--accent); text-decoration: none; }
 .ch .role a:hover { text-decoration: underline; }
 .ch .note { margin: 14px 0 0; color: var(--inksoft); }
-.ch .note i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--oxide); margin-right: 6px; }
+.ch .note i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-right: 6px; box-shadow: 0 0 10px var(--accent); }
 .ch0 { width: min(46vw, 640px); }
 .ch0 .idx { margin-bottom: 0; }
-.ch0 .nm { display: block; font: 600 clamp(40px, 4.6vw, 76px)/.95 var(--serif); letter-spacing: -.045em; color: var(--ink); overflow-wrap: break-word; min-width: 0; }
+.ch0 .nm { display: block; font: 500 clamp(40px, 4.6vw, 76px)/.95 var(--serif); letter-spacing: -.055em; color: var(--ink); overflow-wrap: break-word; min-width: 0; }
 .ch0 .rl { display: block; margin-top: 20px; font: 400 14.5px/1.5 var(--mono); letter-spacing: .005em; color: var(--oxide); }
-.ch0 .lead { font: 500 clamp(19px, 1.8vw, 25px)/1.45 var(--serif); letter-spacing: -.01em; margin: 22px 0 26px; max-width: 38ch; color: var(--inksoft); }
+.ch0 .lead { font: 450 clamp(19px, 1.8vw, 25px)/1.45 var(--serif); letter-spacing: -.01em; margin: 22px 0 26px; max-width: 38ch; color: var(--inksoft); }
 .ch0 .lead em { font-style: italic; font-weight: 500; color: var(--ink); }
 .ctas { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-bottom: 34px; }
 .facts { list-style: none; margin: 0; padding: 18px 0 0; border-top: 1px solid var(--hair); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-.facts b { display: block; font: 600 24px/1.05 var(--serif); letter-spacing: -.02em; margin-bottom: 4px; }
+.facts b { display: block; font: 500 24px/1.05 var(--serif); letter-spacing: -.03em; margin-bottom: 4px; }
 .facts span { font-size: 13px; color: var(--inksoft); line-height: 1.35; display: block; }
 /* Chapter children arrive staggered when the chapter becomes active; hidden chapters keep them parked. */
 .js .ch .idx, .js .ch h2, .js .ch .metric, .js .ch p.d, .js .ch .role, .js .ch .note,
@@ -106,8 +111,8 @@ html:not(.js) .photo { position: relative; width: min(320px, 70vw); transform: n
 html:not(.js) .ch { position: relative; left: auto; bottom: auto; width: auto; max-width: 640px; margin: 0 0 72px; }
 
 @media (max-width: 860px) {
-  .bar.on-stage { background: linear-gradient(var(--paper) 72%, rgba(244,241,234,0)); }
-  .stage::after { content: ""; position: absolute; inset: 46% 0 0 0; z-index: 3; pointer-events: none; background: linear-gradient(rgba(244,241,234,0), var(--paper) 30%); }
+  .bar.on-stage { background: linear-gradient(rgba(6,7,10,.88) 72%, rgba(6,7,10,0)); }
+  .stage::after { content: ""; position: absolute; inset: 46% 0 0 0; z-index: 3; pointer-events: none; background: linear-gradient(rgba(6,7,10,0), var(--paper) 30%); }
   .ch, .ch0 { left: var(--gut); right: var(--gut); width: auto; bottom: clamp(20px, 4svh, 40px); }
   .ch h2 { font-size: clamp(36px, 11vw, 54px); margin-bottom: 16px; }
   .ch0 .nm { font-size: clamp(31px, 8.8vw, 46px); }
@@ -261,7 +266,9 @@ html:not(.js) .ch { position: relative; left: auto; bottom: auto; width: auto; m
   const eio = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   const fract = v => v - Math.floor(v);
   const mulberry = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-  const INK = [.063, .071, .078], OX = [.663, .29, .157], GREY = [.55, .53, .5];
+  const INK = [.72, .77, .81], OX = [.18, .49, .96], GREY = [.5, .53, .57];
+  /* Per-work signature hues: the field's colour follows the chapter */
+  const C_AI = [.44, .72, 1], C_MT = [.26, .85, .64], C_CR = [.65, .55, .98], C_PP = [.94, .31, .98];
 
   const rr = mulberry(11);
   const seed = new Float32Array(N), r2 = new Float32Array(N), r3 = new Float32Array(N);
@@ -360,7 +367,7 @@ html:not(.js) .ch { position: relative; left: auto; bottom: auto; width: auto; m
   const uRes = gl.getUniformLocation(prog, "res"), uSz = gl.getUniformLocation(prog, "sz"), uSoft = gl.getUniformLocation(prog, "soft");
   const bP = gl.createBuffer(), bC = gl.createBuffer();
   const POS = new Float32Array(N * 2), COL = new Float32Array(N * 4), GPOS = new Float32Array(N * 2), GCOL = new Float32Array(N * 4);
-  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
   let dpr = 1;
 
   let ox = 0, oy = 0, oa = 0;
@@ -384,7 +391,9 @@ html:not(.js) .ch { position: relative; left: auto; bottom: auto; width: auto; m
     for (let i = 0; i < N; i++) {
       const k = Math.floor(pick() * n) * 5;
       f.p[i * 2] = P.x + (px[k] + pick()) / w * P.w; f.p[i * 2 + 1] = P.y + (px[k + 1] + pick()) / h * P.h;
-      setC(f, i, [px[k + 2], px[k + 3], px[k + 4]], .95);
+      let r0 = px[k + 2], g0 = px[k + 3], b0 = px[k + 4];
+      const kl = .55 * (1 - (.3 * r0 + .6 * g0 + .11 * b0));
+      setC(f, i, [r0 + (.52 - r0) * kl, g0 + (.58 - g0) * kl, b0 + (.66 - b0) * kl], .92);
     }
     /* Breathing: each point drifts on its own slow phase, so the portrait is never quite still */
     f.dyn = (i, t) => {
@@ -447,12 +456,12 @@ html:not(.js) .ch { position: relative; left: auto; bottom: auto; width: auto; m
       const sd = seed[i]; let x, y, rgb = INK, a = .8;
       if (sd < .44) {
         const u = Math.floor(r2[i] * units), top = ry + u * uh, h = uh - gap;
-        if (sd < .03) { x = rx + rw - 14 - (r3[i] < .5 ? 0 : 9); y = top + h / 2; rgb = OX; a = 1; }
+        if (sd < .03) { x = rx + rw - 14 - (r3[i] < .5 ? 0 : 9); y = top + h / 2; rgb = C_AI; a = 1; }
         else if (r3[i] < .45) {
           const per = 2 * (rw + h), d = fract(r3[i] / .45 + r2[i] * 13) * per;
           if (d < rw) { x = rx + d; y = top; } else if (d < rw + h) { x = rx + rw; y = top + d - rw; } else if (d < 2 * rw + h) { x = rx + rw - (d - rw - h); y = top + h; } else { x = rx; y = top + h - (d - 2 * rw - h); }
         } else { const row = Math.floor(fract(r3[i] * 7.3) * 3); x = rx + 10 + fract(r2[i] * 31 + r3[i] * 17) * (rw * .62); y = top + h * (.3 + row * .2); a = .5; }
-      } else { const l = Math.floor(r2[i] * lanes); x = sx0; y = ry + (l + .5) / lanes * rh; rgb = sd > .94 ? OX : INK; }
+      } else { const l = Math.floor(r2[i] * lanes); x = sx0; y = ry + (l + .5) / lanes * rh; rgb = sd > .94 ? C_AI : INK; }
       f.p[i * 2] = x; f.p[i * 2 + 1] = y; setC(f, i, rgb, a);
     }
     f.dyn = (i, t) => {
@@ -470,7 +479,7 @@ html:not(.js) .ch { position: relative; left: auto; bottom: auto; width: auto; m
       const seg = Math.floor(r2[i] * segs), loc = fract(r2[i] * segs);
       f.p[i * 2] = x0 + (seg * (segW + gapF) + loc * segW) * Wb;
       f.p[i * 2 + 1] = yc + (Math.floor(r3[i] * 16) / 15 - .5) * Hb + (seed[i] - .5) * 2;
-      setC(f, i, r2[i] > .9 ? OX : INK, .82);
+      setC(f, i, r2[i] > .9 ? C_MT : INK, .82);
     }
     f.dyn = i => { const seg = Math.floor(r2[i] * segs), loc = fract(r2[i] * segs); ox = x0 + (seg * (segW + gapF) + loc * segW) * Wb * (1 - .955 * q); };
     return f;
@@ -489,14 +498,14 @@ html:not(.js) .ch { position: relative; left: auto; bottom: auto; width: auto; m
     const geo = new Float32Array(N * 3);
     for (let i = 0; i < N; i++) {
       const sd = seed[i];
-      if (sd < .025) { f.p[i * 2] = x0 + Wt * .5; f.p[i * 2 + 1] = y0 + r2[i] * rows * rh; setC(f, i, OX, .9); continue; }
+      if (sd < .025) { f.p[i * 2] = x0 + Wt * .5; f.p[i * 2 + 1] = y0 + r2[i] * rows * rh; setC(f, i, C_CR, .9); continue; }
       const r = Math.floor(r2[i] * rows), tour = T[r][r3[i] < .5 ? 0 : 1], plan = sd < .45;
       const u = fract(r2[i] * rows * 7.31 + r3[i] * 3.7);
       const a = tour[0] + (plan ? 0 : tour[2]), b = tour[1] + (plan ? 0 : tour[2] * 1.4);
       const xf = a + u * (b - a), yy = y0 + r * rh + (plan ? rh * .18 : rh * .5) + (fract(r3[i] * 51.3) * rh * (plan ? .22 : .26));
       geo[i * 3] = xf; geo[i * 3 + 1] = yy; geo[i * 3 + 2] = plan ? 0 : 1;
       f.p[i * 2] = x0 + xf * Wt; f.p[i * 2 + 1] = yy;
-      setC(f, i, plan ? GREY : (T[r][2] ? OX : INK), plan ? .4 : .85);
+      setC(f, i, plan ? GREY : (T[r][2] ? C_CR : INK), plan ? .4 : .85);
     }
     f.dyn = (i, t) => {
       const nx = nowAt(t), fade = sstep(.1, .16, nx) * (1 - sstep(.95, .98, nx));
@@ -512,7 +521,7 @@ html:not(.js) .ch { position: relative; left: auto; bottom: auto; width: auto; m
     for (let i = 0; i < N; i++) {
       const tr = seed[i] < .55 ? 0 : 1;
       f.p[i * 2] = Rg.x + Math.floor(r2[i] * cols) / cols * Rg.w; f.p[i * 2 + 1] = tr ? c1 : c0;
-      setC(f, i, tr ? OX : INK, .8);
+      setC(f, i, tr ? C_PP : INK, .8);
     }
     f.dyn = (i, t) => {
       const tr = seed[i] < .55 ? 0 : 1, x = Math.floor(r2[i] * cols) / cols, ph = tr ? .35 : 0;
@@ -582,7 +591,7 @@ html:not(.js) .ch { position: relative; left: auto; bottom: auto; width: auto; m
         }
         offX[i] += (tx - offX[i]) * .14; offY[i] += (ty - offY[i]) * .14; x += offX[i]; y += offY[i];
       }
-      if (cr - cg > .3 && a * pMul > .05) { const g2 = G * 2, g4 = G * 4; GPOS[g2] = x; GPOS[g2 + 1] = y; GCOL[g4] = cr; GCOL[g4 + 1] = cg; GCOL[g4 + 2] = cb; GCOL[g4 + 3] = a * pMul * .2; G++; }
+      if (Math.abs(cr - cg) + Math.abs(cg - cb) > .25 && a * pMul > .05) { const g2 = G * 2, g4 = G * 4; GPOS[g2] = x; GPOS[g2 + 1] = y; GCOL[g4] = cr; GCOL[g4 + 1] = cg; GCOL[g4 + 2] = cb; GCOL[g4 + 3] = a * pMul * .2; G++; }
       POS[i * 2] = x; POS[i * 2 + 1] = y;
       COL[i4] = cr; COL[i4 + 1] = cg; COL[i4 + 2] = cb; COL[i4 + 3] = a * pMul;
     }
