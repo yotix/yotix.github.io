@@ -10,3 +10,13 @@ tech-*.png
 .hallmark
 design/
 *.md
+# working material: notes, raw renders, side projects, unused bundles (never published)
+docs/
+renders/
+projects/
+js/
+assets/vendor/
+assets/atlas/*.glb
+assets/atlas/fly/*-2x.webp
+assets/atlas/fly/_sizes.json
+.DS_Store

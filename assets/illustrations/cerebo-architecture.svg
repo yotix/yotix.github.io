@@ -28,7 +28,7 @@
     </g>
     <!-- a slipped tour, offset in accent -->
     <rect x="452" y="248" width="120" height="16" fill="#A94A28" opacity="0.20" stroke="#A94A28"/>
-    <text x="336" y="300" font-size="13" fill="#A94A28" stroke="none">a slipped tour reads as shape, not a timestamp</text>
+    <text x="336" y="300" font-size="13" fill="#A94A28" stroke="none">a slipped tour reads as shape,</text><text x="336" y="318" font-size="13" fill="#A94A28" stroke="none">not a timestamp</text>
 
     <!-- region 3: ELTCA API watch -->
     <text x="656" y="112" font-size="14" fill="#55585B" stroke="none">ELTCA · API watch</text>
@@ -40,11 +40,11 @@
       <line x1="676" y1="252" x2="900" y2="252"/>
     </g>
     <circle cx="884" cy="192" r="8" fill="#A94A28" stroke="#A94A28"/>
-    <text x="656" y="300" font-size="13" fill="#55585B" stroke="none">an outage goes to dev + support together</text>
+    <text x="656" y="300" font-size="13" fill="#55585B" stroke="none">an outage goes to dev</text><text x="656" y="318" font-size="13" fill="#55585B" stroke="none">and support together</text>
 
     <!-- divider -->
     <line x1="48" y1="336" x2="952" y2="336" stroke="#DAD5CB"/>
-    <text x="48" y="430" font-size="20" fill="#101214" stroke="none" font-weight="600">three views, one day</text>
+    <text x="48" y="430" font-size="20" fill="#101214" stroke="none" font-weight="600">the planner’s screen</text>
     <text x="48" y="458" font-size="15" fill="#55585B" stroke="none">planned, now, and what the customer was promised, without a second list</text>
   </g>
 </svg>
