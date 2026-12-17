@@ -5,15 +5,19 @@
   var rows = [].slice.call(document.querySelectorAll('.ledger-row'));
   if (!rows.length) return;
   var base = (document.currentScript && document.currentScript.src || '').replace(/assets\/preview\.js.*$/, '');
-  var MAP = {
-    'inno2grid': 'assets/illustrations/inno2grid-platform.svg',
-    'ai-infrastructure': 'assets/illustrations/ai-infrastructure-architecture.svg',
-    'beetsroots': 'assets/illustrations/beetsroots-deploy.svg',
-    'cerebo': 'assets/illustrations/cerebo-architecture.svg',
-    'independent': 'assets/illustrations/independent-projects.svg',
-    'partplay': 'img/partplay.webp', 'swapp': 'img/swapp.webp', 'complaint-tracking': 'img/complaint-tracking.webp',
-    'concax': 'img/concax.webp', 'yurii': 'img/yurii.webp', 'search-box': 'img/search-box.webp',
-    'business-case-modeler': 'img/business-case-modeler.webp', 'design-automater': 'img/design-automater.webp'
+  var MAP = {   /* each project's island close-up */
+    'inno2grid': 'assets/atlas/fly/close_inno2grid.webp',
+    'ai-infrastructure': 'assets/atlas/fly/close_ai-infrastructure.webp',
+    'beetsroots': 'assets/atlas/fly/close_beetsroots.webp',
+    'cerebo': 'assets/atlas/fly/close_cerebo.webp',
+    'partplay': 'assets/atlas/fly/close_partplay.webp',
+    'swapp': 'assets/atlas/fly/close_swapp.webp',
+    'complaint-tracking': 'assets/atlas/fly/close_complaint-tracking.webp',
+    'independent': 'assets/atlas/fly/close_independent.webp',
+    'concax': 'assets/atlas/fly/close_concax.webp',
+    'yurii': 'assets/atlas/fly/close_yurii.webp',
+    'search-box': 'assets/atlas/fly/close_search-box.webp',
+    'business-case-modeler': 'assets/atlas/fly/close_independent.webp', 'design-automater': 'assets/atlas/fly/close_independent.webp'
   };
   var box = document.createElement('div'), img = new Image();
   box.className = 'peek'; box.setAttribute('aria-hidden', 'true'); img.alt = ''; img.decoding = 'async';

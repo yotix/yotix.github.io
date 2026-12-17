@@ -13,13 +13,13 @@
     <!-- after: short bar, accent -->
     <rect x="150" y="172" width="34" height="28" fill="#A94A28" stroke="#101214"/>
     <text x="150" y="226" font-size="16" fill="#55585B" stroke="none">after</text>
-    <text x="196" y="227" font-size="26" fill="#A94A28" stroke="none" font-weight="600">3 s</text>
+    <text x="212" y="227" font-size="26" fill="#A94A28" stroke="none" font-weight="600">3 s</text>
 
     <!-- customer flow: continuous dashed line through both -->
     <line x1="40" y1="272" x2="960" y2="272" stroke="#2E4A52" stroke-dasharray="8 8"/>
     <circle cx="46" cy="272" r="5" fill="#2E4A52" stroke="none"/>
     <circle cx="954" cy="272" r="5" fill="#2E4A52" stroke="none"/>
-    <text x="40" y="304" font-size="16" fill="#2E4A52" stroke="none">customers keep ordering · no downtime during active hours</text>
+    <text x="40" y="304" font-size="16" fill="#2E4A52" stroke="none">no downtime during opening hours</text>
 
     <!-- error chain -->
     <text x="40" y="352" font-size="15" fill="#55585B" stroke="none" letter-spacing="1.5">WHEN SOMETHING BREAKS</text>
@@ -40,6 +40,6 @@
     <text x="827" y="402" font-size="16" fill="#101214" stroke="none" text-anchor="middle">on-call</text>
     <text x="827" y="424" font-size="13" fill="#55585B" stroke="none" text-anchor="middle">responsible team</text>
 
-    <text x="40" y="490" font-size="16" fill="#55585B" stroke="none">caught and assigned, not a screenshot from a customer</text>
+    <text x="40" y="490" font-size="16" fill="#55585B" stroke="none">the alert reaches the people who can fix it</text>
   </g>
 </svg>

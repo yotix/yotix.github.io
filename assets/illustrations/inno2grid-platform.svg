@@ -80,6 +80,6 @@
     <text x="612" y="132" font-size="14" fill="#2E4A52" stroke="none" text-anchor="end">one ingest path</text>
 
     <text x="48" y="528" font-size="16" fill="#55585B" stroke="none">10,000+ edge gateways write to the same stream</text>
-    <text x="952" y="352" font-size="15" fill="#55585B" stroke="none" text-anchor="end">one console reads them all</text>
+    <text x="952" y="352" font-size="15" fill="#55585B" stroke="none" text-anchor="end">telemetry history in InfluxDB</text>
   </g>
 </svg>
