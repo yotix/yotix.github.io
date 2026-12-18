@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Tidewatch — live readings from every energy site</title>
+<style>
+  /* ---------- Theme tokens ---------- */
+  :root{
+    --bg:#0a1114;
+    --panel:#0e191e;
+    --panel-2:#122128;
+    --line:#1d323b;
+    --text:#e8f1f2;
+    --muted:#8ba3ab;
+    --accent:#3fd8c2;
+    --accent-ink:#052a24;
+    --warn:#f0b429;
+    --bad:#f2617a;
+    --grid-line:rgba(63,216,194,.045);
+    color-scheme:dark;
+  }
+  [data-theme="light"]{
+    --bg:#f2f6f6;
+    --panel:#ffffff;
+    --panel-2:#e9f0f0;
+    --line:#d3dfe1;
+    --text:#0b1a1f;
+    --muted:#4f666e;
+    --accent:#0c9c87;
+    --accent-ink:#ffffff;
+    --warn:#b07a05;
+    --bad:#c03453;
+    --grid-line:rgba(12,156,135,.06);
+    color-scheme:light;
+  }
+
+  /* ---------- Base ---------- */
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    background-image:
+      repeating-linear-gradient(0deg,var(--grid-line) 0 1px,transparent 1px 32px),
+      repeating-linear-gradient(90deg,var(--grid-line) 0 1px,transparent 1px 32px);
+    color:var(--text);
+    font:16px/1.55 ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+    overflow-wrap:break-word;
+  }
+  body,h1,h2,h3,p{margin:0}
+  svg{display:block;max-width:100%}
+  a{color:var(--accent)}
+  :where(a,button,summary,[tabindex]):focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:2px;
+    border-radius:4px;
+  }
+  ::selection{background:var(--accent);color:var(--accent-ink)}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+  section{scroll-margin-top:76px}
+  .eyebrow{
+    font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:10px;
+  }
+  h1{font-size:clamp(1.7rem,4.4vw,2.6rem);line-height:1.15;letter-spacing:-.01em}
+  h2{font-size:clamp(1.3rem,3vw,1.7rem);letter-spacing:-.01em}
+  .lede{color:var(--muted);max-width:52ch}
+
+  .btn{
+    display:inline-block;padding:.62rem 1.05rem;border-radius:6px;
+    font:inherit;font-size:.92rem;font-weight:600;text-decoration:none;
+    border:1px solid var(--line);background:var(--panel-2);color:var(--text);
+    cursor:pointer;transition:background .15s,border-color .15s,transform .1s;
+  }
+  .btn:hover{border-color:var(--accent)}
+  .btn:active{transform:translateY(1px)}
+  .btn--primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .btn--primary:hover{filter:brightness(1.08)}
+
+  /* ---------- 1. Top bar ---------- */
+  header.bar{
+    position:sticky;top:0;z-index:50;
+    background:var(--bg);border-bottom:1px solid var(--line);
+  }
+  .bar-inner{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;min-height:58px}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:1.05rem;letter-spacing:.02em;text-decoration:none;color:var(--text)}
+  .brand svg{flex:none}
+  .pulse{animation:pulse 2.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  nav.main{justify-self:center}
+  nav.main ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+  nav.main a{color:var(--text);text-decoration:none;font-size:.92rem;padding:6px 2px;border-bottom:2px solid transparent}
+  nav.main a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+  .bar-actions{justify-self:end;display:flex;gap:10px;align-items:center}
+  #menuBtn{display:none;padding:.45rem .6rem;line-height:1;background:transparent;color:var(--text);border:1px solid var(--line);border-radius:6px;cursor:pointer}
+  #menuBtn:hover{border-color:var(--accent)}
+  #menuPanel{
+    display:none;position:absolute;left:0;right:0;top:100%;
+    background:var(--panel);border-bottom:1px solid var(--line);
+    padding:8px 20px 14px;
+  }
+  #menuPanel:not([hidden]){display:block}
+  #menuPanel ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+  #menuPanel a{display:block;padding:.7rem .4rem;color:var(--text);text-decoration:none;border-bottom:1px solid var(--line)}
+  #menuPanel a:last-child{border-bottom:0}
+  #menuPanel a:hover{color:var(--accent)}
+  @media (max-width:700px){
+    nav.main{display:none}
+    #menuBtn{display:inline-block}
+  }
+
+  /* ---------- 2. Hero ---------- */
+  .hero{padding:56px 0 40px}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
+  .hero-copy .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+  .chart-card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+  .chart-card .chart-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
+  .chart-card .chart-head strong{font-size:.9rem}
+  .chart-card .chart-head span{font-size:.74rem;color:var(--muted)}
+  #chart{width:100%;height:auto}
+  #chart text{font-family:inherit;fill:var(--muted);font-size:11px}
+  #chart .pt{fill:var(--bg);stroke:var(--accent);stroke-width:2;transition:r .12s;pointer-events:none}
+  #chart .hit{fill:transparent;cursor:pointer}
+  #chart .hit:hover+.pt,#chart .hit:focus-visible+.pt,#chart .pt.hot{r:5.5}
+  #chart .hit:focus{outline:none}
+  #chart .hit:focus-visible{outline:none}
+  #chart .hit:focus-visible+.pt{stroke-width:3.5}
+  #chart .tipbox{fill:var(--panel-2);stroke:var(--line)}
+  #chart .tiptext{fill:var(--text);font-size:12px;font-weight:600}
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr;gap:28px}
+    .hero{padding-top:40px}
+  }
+
+  /* ---------- 3. Stats ---------- */
+  .stats{padding:24px 0 48px}
+  .stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 16px;min-width:0}
+  .stat .label{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .stat .num{font-size:clamp(1.4rem,3.4vw,1.9rem);font-weight:700;margin-top:6px;font-variant-numeric:tabular-nums}
+  .stat .num .unit{font-size:.62em;color:var(--muted);font-weight:600;margin-left:.25em}
+  @media (max-width:760px){.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+  /* ---------- 4. Sites table ---------- */
+  .sites{padding:24px 0 56px}
+  .table-wrap{border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow-x:auto;margin-top:18px}
+  table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:460px}
+  caption{caption-side:bottom;text-align:left;padding:10px 14px;color:var(--muted);font-size:.76rem}
+  th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+  tbody tr:last-child td{border-bottom:0}
+  tbody tr:hover{background:var(--panel-2)}
+  th{position:relative}
+  .sort-btn{
+    all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;
+    font:inherit;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+    padding:2px 0;white-space:nowrap;
+  }
+  .sort-btn:hover{color:var(--text)}
+  .sort-btn::after{content:"↕";font-size:.9em;opacity:.55}
+  th[aria-sort="ascending"] .sort-btn,th[aria-sort="descending"] .sort-btn{color:var(--accent)}
+  th[aria-sort="ascending"] .sort-btn::after{content:"▲";opacity:1}
+  th[aria-sort="descending"] .sort-btn::after{content:"▼";opacity:1}
+  td.num{text-align:right;font-variant-numeric:tabular-nums}
+  th.num-h{width:1%}
+  th.num-h .sort-btn{flex-direction:row-reverse}
+  .status{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+  .dot{width:9px;height:9px;border-radius:50%;flex:none}
+  .st-online .dot{background:var(--accent);animation:pulse 2.4s ease-in-out infinite}
+  .st-online{color:var(--text)}
+  .st-degraded .dot{background:var(--warn)}
+  .st-degraded{color:var(--warn)}
+  .st-offline .dot{background:var(--bad)}
+  .st-offline{color:var(--bad)}
+  .site-name{font-weight:600}
+  .site-kind{display:block;font-size:.74rem;color:var(--muted)}
+  .last{color:var(--muted);white-space:nowrap}
+
+  /* ---------- 5. Platform cards ---------- */
+  .platform{padding:8px 0 64px}
+  .card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+  .frame{aspect-ratio:16/9;width:100%;background:var(--panel-2);border-bottom:1px solid var(--line)}
+  .frame svg{width:100%;height:100%}
+  .card .body{padding:16px}
+  .card h3{font-size:1rem;margin-bottom:6px}
+  .card p{font-size:.86rem;color:var(--muted)}
+  @media (max-width:900px){.card-grid{grid-template-columns:1fr}}
+
+  /* ---------- 6. Footer ---------- */
+  footer{border-top:1px solid var(--line);background:var(--panel);padding:34px 0 40px}
+  .foot-grid{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+  .foot-grid p{font-size:.84rem;color:var(--muted)}
+  .foot-grid a{font-weight:600}
+  #themeToggle{min-width:132px;text-align:center}
+  .foot-fine{margin-top:22px;font-size:.74rem;color:var(--muted)}
+
+  /* ---------- Reduced motion ---------- */
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<!-- 1. Sticky top bar -->
+<header class="bar">
+  <div class="wrap bar-inner">
+    <a class="brand" href="#top" aria-label="Tidewatch home">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+        <circle cx="11" cy="11" r="10" fill="none" stroke="var(--accent)" stroke-width="1.6"/>
+        <path d="M2 13.5 q2.25 -3 4.5 0 t4.5 0 t4.5 0 t4.5 0" fill="none" stroke="var(--accent)" stroke-width="1.6"/>
+        <circle class="pulse" cx="17.5" cy="4.5" r="2.4" fill="var(--accent)"/>
+      </svg>
+      Tidewatch
+    </a>
+    <nav class="main" aria-label="Primary">
+      <ul>
+        <li><a href="#overview">Console</a></li>
+        <li><a href="#sites">Sites</a></li>
+        <li><a href="#platform">Platform</a></li>
+      </ul>
+    </nav>
+    <div class="bar-actions">
+      <a class="btn btn--primary" href="#access">Request access</a>
+      <button id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel">
+        <span aria-hidden="true">☰</span><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Menu</span>
+      </button>
+    </div>
+    <div id="menuPanel" hidden>
+      <ul>
+        <li><a href="#overview">Console</a></li>
+        <li><a href="#sites">Sites</a></li>
+        <li><a href="#platform">Platform</a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 2. Hero -->
+  <section class="hero" id="overview" aria-labelledby="hero-h">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Live telemetry · wind · solar · tidal</p>
+        <h1 id="hero-h">Every kilowatt, in sight.</h1>
+        <p class="lede" style="margin-top:14px">Tidewatch streams per-minute readings from wind, solar and tidal assets into a single console, so your team catches a dropped inverter before the grid operator notices.</p>
+        <div class="btns">
+          <a class="btn btn--primary" href="#access">Request access</a>
+          <a class="btn" href="#sites">View live sites</a>
+        </div>
+      </div>
+      <figure class="chart-card" style="margin:0">
+        <div class="chart-head">
+          <strong>Fleet output — last 24 h</strong>
+          <span>aggregate kW, hourly mean</span>
+        </div>
+        <svg id="chart" viewBox="0 0 640 300" role="img" aria-label="Line chart of hourly fleet output over the last 24 hours. Each point is focusable and announces its value."></svg>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 3. Stats -->
+  <section class="stats" aria-label="Key figures">
+    <div class="wrap stat-grid">
+      <div class="stat"><div class="label">Sites monitored</div><div class="num" data-target="148">0</div></div>
+      <div class="stat"><div class="label">Fleet output now</div><div class="num" data-target="41280"><span class="val">0</span><span class="unit">kW</span></div></div>
+      <div class="stat"><div class="label">90-day uptime</div><div class="num" data-target="99.4" data-decimals="1"><span class="val">0</span><span class="unit">%</span></div></div>
+      <div class="stat"><div class="label">Readings per day</div><div class="num" data-target="2.3" data-decimals="1"><span class="val">0</span><span class="unit">M</span></div></div>
+    </div>
+  </section>
+
+  <!-- 4. Sites table -->
+  <section class="sites" id="sites" aria-labelledby="sites-h">
+    <div class="wrap">
+      <p class="eyebrow">Live site register</p>
+      <h2 id="sites-h">Six sites, one poll away</h2>
+      <div class="table-wrap">
+        <table id="siteTable">
+          <caption>Status is refreshed on each poll; last seen is measured against the polling server.</caption>
+          <thead>
+            <tr>
+              <th scope="col" aria-sort="none" data-key="site"><button class="sort-btn" type="button">Site</button></th>
+              <th scope="col" aria-sort="none" data-key="status"><button class="sort-btn" type="button">Status</button></th>
+              <th scope="col" class="num-h" aria-sort="none" data-key="power"><button class="sort-btn" type="button">Power (kW)</button></th>
+              <th scope="col" aria-sort="none" data-key="seen"><button class="sort-btn" type="button">Last seen</button></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="site-name">Kestrel Bank</span><span class="site-kind">Wind · 32 turbines</span></td>
+              <td data-sort="0"><span class="status st-online"><span class="dot" aria-hidden="true"></span>Online</span></td>
+              <td class="num" data-sort="12840">12,840</td>
+              <td class="last" data-sort="1">1 min ago</td>
+            </tr>
+            <tr>
+              <td><span class="site-name">Saltmarsh Array</span><span class="site-kind">Tidal · 18 rotors</span></td>
+              <td data-sort="0"><span class="status st-online"><span class="dot" aria-hidden="true"></span>Online</span></td>
+              <td class="num" data-sort="8720">8,720</td>
+              <td class="last" data-sort="2">2 min ago</td>
+            </tr>
+            <tr>
+              <td><span class="site-name">Verdant Flats</span><span class="site-kind">Solar · 41 ha</span></td>
+              <td data-sort="1"><span class="status st-degraded"><span class="dot" aria-hidden="true"></span>Degraded</span></td>
+              <td class="num" data-sort="6410">6,410</td>
+              <td class="last" data-sort="4">4 min ago</td>
+            </tr>
+            <tr>
+              <td><span class="site-name">Ardmore Ridge</span><span class="site-kind">Wind · 21 turbines</span></td>
+              <td data-sort="0"><span class="status st-online"><span class="dot" aria-hidden="true"></span>Online</span></td>
+              <td class="num" data-sort="9560">9,560</td>
+              <td class="last" data-sort="1">1 min ago</td>
+            </tr>
+            <tr>
+              <td><span class="site-name">Dungeness Flats</span><span class="site-kind">Solar · 28 ha</span></td>
+              <td data-sort="2"><span class="status st-offline"><span class="dot" aria-hidden="true"></span>Offline</span></td>
+              <td class="num" data-sort="0">0</td>
+              <td class="last" data-sort="63">1 h ago</td>
+            </tr>
+            <tr>
+              <td><span class="site-name">Bramble Shoal</span><span class="site-kind">Tidal · 9 rotors</span></td>
+              <td data-sort="1"><span class="status st-degraded"><span class="dot" aria-hidden="true"></span>Degraded</span></td>
+              <td class="num" data-sort="3750">3,750</td>
+              <td class="last" data-sort="27">27 min ago</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Platform cards -->
+  <section class="platform" id="platform" aria-labelledby="platform-h">
+    <div class="wrap">
+      <p class="eyebrow">One pipeline per technology</p>
+      <h2 id="platform-h">Built for how each site breathes</h2>
+      <div class="card-grid">
+
+        <article class="card">
+          <div class="frame">
+            <svg viewBox="0 0 160 90" role="img" aria-label="Illustration of two wind turbines above a ridgeline">
+              <rect x="0" y="0" width="160" height="90" fill="none"/>
+              <line x1="0" y1="68" x2="160" y2="68" stroke="var(--line)" stroke-width="1.5"/>
+              <path d="M0 68 L34 52 L62 68 L104 46 L160 68" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+              <g stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round">
+                <line x1="52" y1="66" x2="52" y2="30"/>
+                <g><line x1="52" y1="30" x2="52" y2="12"/><line x1="52" y1="30" x2="67" y2="39"/><line x1="52" y1="30" x2="37" y2="39"/></g>
+                <line x1="118" y1="66" x2="118" y2="36"/>
+                <g><line x1="118" y1="36" x2="118" y2="20"/><line x1="118" y1="36" x2="131.5" y2="44"/><line x1="118" y1="36" x2="104.5" y2="44"/></g>
+              </g>
+              <circle cx="52" cy="30" r="2.6" fill="var(--accent)"/>
+              <circle cx="118" cy="36" r="2.6" fill="var(--accent)"/>
+              <circle cx="140" cy="14" r="6" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <div class="body">
+            <h3>Wind</h3>
+            <p>Hub-height wind, pitch angle and gearbox temperature stream from every turbine at 1 Hz, with per-blade vibration baselines that flag bearing wear weeks early.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="frame">
+            <svg viewBox="0 0 160 90" role="img" aria-label="Illustration of tilted solar panels with the sun above them">
+              <rect x="0" y="0" width="160" height="90" fill="none"/>
+              <circle cx="126" cy="20" r="10" fill="none" stroke="var(--accent)" stroke-width="2"/>
+              <g stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round">
+                <line x1="126" y1="4" x2="126" y2="0"/><line x1="141" y1="20" x2="145" y2="20"/>
+                <line x1="137" y1="9" x2="140" y2="6"/><line x1="137" y1="31" x2="140" y2="34"/>
+              </g>
+              <line x1="0" y1="70" x2="160" y2="70" stroke="var(--line)" stroke-width="1.5"/>
+              <g stroke="var(--accent)" stroke-width="2" fill="none" stroke-linejoin="round">
+                <path d="M18 66 L34 44 L66 44 L50 66 Z"/>
+                <path d="M74 66 L90 44 L122 44 L106 66 Z"/>
+              </g>
+              <g stroke="var(--muted)" stroke-width="1">
+                <line x1="29" y1="44" x2="21" y2="66"/><line x1="45" y1="44" x2="37" y2="66"/><line x1="61" y1="44" x2="53" y2="66"/>
+                <line x1="85" y1="44" x2="77" y2="66"/><line x1="101" y1="44" x2="93" y2="66"/><line x1="117" y1="44" x2="109" y2="66"/>
+              </g>
+              <line x1="34" y1="66" x2="34" y2="74" stroke="var(--muted)" stroke-width="2"/>
+              <line x1="90" y1="66" x2="90" y2="74" stroke="var(--muted)" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="body">
+            <h3>Solar</h3>
+            <p>String-level current and irradiance are compared panel by panel, so a soiled row or a tripped optimizer shows up as a one-liner, not a weekend audit.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="frame">
+            <svg viewBox="0 0 160 90" role="img" aria-label="Illustration of a tidal turbine rotor beneath a wavy waterline">
+              <rect x="0" y="0" width="160" height="90" fill="none"/>
+              <path d="M0 26 q10 -7 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="var(--accent)" stroke-width="2"/>
+              <path d="M0 36 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="var(--line)" stroke-width="1.4"/>
+              <line x1="80" y1="52" x2="80" y2="80" stroke="var(--muted)" stroke-width="3"/>
+              <circle cx="80" cy="52" r="3.2" fill="var(--accent)"/>
+              <g stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round">
+                <line x1="80" y1="52" x2="80" y2="30"/>
+                <line x1="80" y1="52" x2="99" y2="63"/>
+                <line x1="80" y1="52" x2="61" y2="63"/>
+              </g>
+              <circle cx="80" cy="52" r="24" fill="none" stroke="var(--line)" stroke-width="1.2" stroke-dasharray="3 4"/>
+              <line x1="0" y1="80" x2="160" y2="80" stroke="var(--line)" stroke-width="1.5"/>
+              <path d="M14 76 q3 -4 6 0 M138 72 q3 -4 6 0" fill="none" stroke="var(--line)" stroke-width="1.2"/>
+            </svg>
+          </div>
+          <div class="body">
+            <h3>Tidal</h3>
+            <p>Rotor speed against the tide table, biofouling drift and mooring strain — readings follow the spring–neap cycle so alerts speak the ocean's language.</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 6. Footer -->
+<footer id="access">
+  <div class="wrap">
+    <div class="foot-grid">
+      <p>Early access is opening for operators with 20+ sites.<br>Write to <a href="mailto:access@tidewatch.example">access@tidewatch.example</a> with your fleet size and we'll reply within two working days.</p>
+      <button id="themeToggle" class="btn" type="button" aria-pressed="true">Dark theme</button>
+    </div>
+    <p class="foot-fine">© 2026 Tidewatch Systems Ltd · Readings are indicative; act on control-room telemetry.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Mobile menu ---------- */
+  var menuBtn = document.getElementById("menuBtn");
+  var menuPanel = document.getElementById("menuPanel");
+  var header = document.querySelector("header.bar");
+  function setMenu(open){
+    menuPanel.hidden = !open;
+    menuBtn.setAttribute("aria-expanded", String(open));
+  }
+  menuBtn.addEventListener("click", function(){
+    setMenu(menuPanel.hidden);
+  });
+  menuPanel.addEventListener("click", function(e){
+    if (e.target.closest("a")) setMenu(false);
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && !menuPanel.hidden){ setMenu(false); menuBtn.focus(); }
+  });
+  document.addEventListener("click", function(e){
+    if (!menuPanel.hidden && !header.contains(e.target)) setMenu(false);
+  });
+
+  /* ---------- Hero chart: 24 hourly values, generated in JS ---------- */
+  (function buildChart(){
+    var svg = document.getElementById("chart");
+    var NS = "http://www.w3.org/2000/svg";
+    var W = 640, H = 300, padL = 44, padR = 14, padT = 16, padB = 28;
+    var plotW = W - padL - padR, plotH = H - padT - padB;
+
+    // deterministic pseudo-random so the curve is stable per load seed
+    function mulberry32(a){
+      return function(){
+        a |= 0; a = (a + 0x6D2B79F5) | 0;
+        var t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+    var rnd = mulberry32(20261218);
+    var nowHour = new Date().getHours();
+    var values = [];
+    for (var i = 0; i < 24; i++){
+      var tide = Math.sin((i / 24) * Math.PI * 4);          // two tidal cycles
+      var daily = Math.sin(((i - 4) / 24) * Math.PI * 2);   // daylight-ish swing
+      var v = 540 + 250 * tide + 170 * daily + (rnd() - 0.5) * 90;
+      values.push(Math.max(90, Math.round(v)));
+    }
+    var yMax = Math.ceil(Math.max.apply(null, values) / 100) * 100;
+    function x(i){ return padL + (i * plotW) / 23; }
+    function y(v){ return padT + (1 - v / yMax) * plotH; }
+    function el(name, attrs){
+      var n = document.createElementNS(NS, name);
+      for (var k in attrs) n.setAttribute(k, attrs[k]);
+      return n;
+    }
+
+    // horizontal gridlines + y labels
+    [0, 1, 2, 3].forEach(function(t){
+      var val = (yMax / 3) * t, yy = y(val);
+      svg.appendChild(el("line", {x1: padL, x2: W - padR, y1: yy, y2: yy, stroke: "var(--line)", "stroke-width": t === 0 ? 1.6 : 1}));
+      var lab = el("text", {x: padL - 8, y: yy + 3.5, "text-anchor": "end"});
+      lab.textContent = Math.round(val).toLocaleString("en-US");
+      svg.appendChild(lab);
+    });
+    // x labels every 6 h + last hour
+    var hourAt = function(i){ return String((nowHour - 23 + i + 48) % 24).padStart(2, "0"); };
+    [0, 6, 12, 18, 23].forEach(function(i){
+      var t = el("text", {x: x(i), y: H - 8, "text-anchor": "middle"});
+      t.textContent = hourAt(i) + ":00";
+      svg.appendChild(t);
+    });
+
+    // area + line
+    var pts = values.map(function(v, i){ return x(i).toFixed(1) + "," + y(v).toFixed(1); });
+    svg.appendChild(el("polygon", {
+      points: pts.join(" ") + " " + x(23).toFixed(1) + "," + y(0) + " " + x(0).toFixed(1) + "," + y(0),
+      fill: "var(--accent)", "fill-opacity": "0.07", stroke: "none"
+    }));
+    svg.appendChild(el("polyline", {
+      points: pts.join(" "), fill: "none", stroke: "var(--accent)",
+      "stroke-width": "2.2", "stroke-linejoin": "round", "stroke-linecap": "round"
+    }));
+
+    // tooltip group (built once, repositioned on hover/focus)
+    var tip = el("g", {visibility: "hidden"});
+    var tipBox = el("rect", {class: "tipbox", width: 74, height: 24, rx: 4});
+    var tipText = el("text", {class: "tiptext", "text-anchor": "middle", dy: "16.5"});
+    tip.appendChild(tipBox); tip.appendChild(tipText);
+
+    function showTip(i){
+      var v = values[i], px = x(i), py = y(v);
+      tipText.textContent = v.toLocaleString("en-US") + " kW";
+      var bx = Math.min(Math.max(px - 37, padL), W - padR - 74);
+      var by = py - 32 < padT ? py + 12 : py - 32;
+      tipBox.setAttribute("x", bx); tipBox.setAttribute("y", by);
+      tipText.setAttribute("x", bx + 37); tipText.setAttribute("y", by);
+      tip.setAttribute("visibility", "visible");
+      clearHot(); circles[i].classList.add("hot");
+    }
+    function hideTip(){ tip.setAttribute("visibility", "hidden"); clearHot(); }
+    var circles = [];
+    function clearHot(){ circles.forEach(function(c){ c.classList.remove("hot"); }); }
+
+    values.forEach(function(v, i){
+      var pt = el("circle", {class: "pt", cx: x(i), cy: y(v), r: 3.4});
+      var hit = el("circle", {
+        class: "hit", cx: x(i), cy: y(v), r: 13,
+        tabindex: "0", role: "img",
+        "aria-label": hourAt(i) + ":00, " + v.toLocaleString("en-US") + " kilowatts"
+      });
+      hit.addEventListener("pointerenter", function(){ showTip(i); });
+      hit.addEventListener("pointerleave", hideTip);
+      hit.addEventListener("focus", function(){ showTip(i); });
+      hit.addEventListener("blur", hideTip);
+      svg.appendChild(hit); svg.appendChild(pt);
+      circles[i] = pt;
+    });
+    svg.appendChild(tip);
+  })();
+
+  /* ---------- Stat count-up (once, on scroll into view) ---------- */
+  (function stats(){
+    var nums = Array.prototype.slice.call(document.querySelectorAll(".stat .num"));
+    function fmt(el2, value){
+      var d = parseInt(el2.getAttribute("data-decimals") || "0", 10);
+      return value.toLocaleString("en-US", {minimumFractionDigits: d, maximumFractionDigits: d});
+    }
+    function finish(el2){
+      var target = parseFloat(el2.getAttribute("data-target"));
+      var valEl = el2.querySelector(".val") || el2;
+      valEl.textContent = fmt(el2, target);
+    }
+    function countUp(el2){
+      var target = parseFloat(el2.getAttribute("data-target"));
+      if (reduced){ finish(el2); return; }
+      var d = parseInt(el2.getAttribute("data-decimals") || "0", 10);
+      var valEl = el2.querySelector(".val") || el2;
+      var start = null, dur = 1400;
+      function step(ts){
+        if (start === null) start = ts;
+        var p = Math.min((ts - start) / dur, 1);
+        var eased = 1 - Math.pow(1 - p, 3);
+        valEl.textContent = fmt(el2, target * eased);
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+    if (!("IntersectionObserver" in window)){ nums.forEach(finish); return; }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting){ countUp(entry.target); io.unobserve(entry.target); }
+      });
+    }, {threshold: 0.4});
+    nums.forEach(function(el2){ io.observe(el2); });
+  })();
+
+  /* ---------- Table sorting ---------- */
+  (function table(){
+    var table = document.getElementById("siteTable");
+    var tbody = table.querySelector("tbody");
+    var headers = Array.prototype.slice.call(table.querySelectorAll("thead th"));
+    var current = null, dir = 1;
+    headers.forEach(function(th, idx){
+      var btn = th.querySelector(".sort-btn");
+      btn.addEventListener("click", function(){
+        var key = th.getAttribute("data-key");
+        dir = (current === key) ? -dir : 1;
+        current = key;
+        headers.forEach(function(h){ h.setAttribute("aria-sort", "none"); });
+        th.setAttribute("aria-sort", dir === 1 ? "ascending" : "descending");
+        var rows = Array.prototype.slice.call(tbody.rows);
+        rows.sort(function(a, b){
+          var av, bv;
+          if (key === "site"){
+            av = a.cells[0].querySelector(".site-name").textContent.trim().toLowerCase();
+            bv = b.cells[0].querySelector(".site-name").textContent.trim().toLowerCase();
+            return av < bv ? -dir : av > bv ? dir : 0;
+          }
+          av = parseFloat(a.cells[idx].getAttribute("data-sort"));
+          bv = parseFloat(b.cells[idx].getAttribute("data-sort"));
+          return (av - bv) * dir;
+        });
+        rows.forEach(function(r){ tbody.appendChild(r); });
+      });
+    });
+  })();
+
+  /* ---------- Theme toggle (CSS variables, applied at once) ---------- */
+  (function theme(){
+    var btn = document.getElementById("themeToggle");
+    var light = false;
+    btn.addEventListener("click", function(){
+      light = !light;
+      if (light) document.documentElement.setAttribute("data-theme", "light");
+      else document.documentElement.removeAttribute("data-theme");
+      btn.setAttribute("aria-pressed", String(light));
+      btn.textContent = light ? "Light theme" : "Dark theme";
+    });
+  })();
+})();
+</script>
+</body>
+</html>

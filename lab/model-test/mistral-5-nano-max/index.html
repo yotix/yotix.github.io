@@ -1,0 +1,859 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tidewatch brings live power, status, and last-seen readings from energy sites into one clear view.">
+  <title>Tidewatch — Live energy site readings</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0d161a;
+      --surface: #132228;
+      --surface-raised: #192c32;
+      --text: #f4f1e8;
+      --muted: #a9b7b8;
+      --line: #2b3e44;
+      --line-strong: #4b6268;
+      --accent: #efb15c;
+      --accent-ink: #152128;
+      --focus: #ffd38a;
+      --online: #82c9a4;
+      --warning: #efb15c;
+      --offline: #8b9a9d;
+      --illus-sky: #1c3339;
+      --illus-ground: #25433f;
+      --illus-line: #7b9997;
+    }
+
+    html[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f3f1e9;
+      --surface: #fffdf7;
+      --surface-raised: #e9eee7;
+      --text: #17252a;
+      --muted: #52666b;
+      --line: #cbd5d1;
+      --line-strong: #94a8a5;
+      --accent: #9a5b12;
+      --accent-ink: #fffdf7;
+      --focus: #7b4500;
+      --online: #247553;
+      --warning: #9a5b12;
+      --offline: #68777a;
+      --illus-sky: #dce9e5;
+      --illus-ground: #c4d8ce;
+      --illus-line: #5f827d;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body {
+      margin: 0;
+      overflow-x: clip;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Avenir Next", "Trebuchet MS", sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    a { color: inherit; }
+    button { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    svg { display: block; max-width: 100%; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+    ::selection { background: var(--accent); color: var(--accent-ink); }
+    [hidden] { display: none !important; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .skip-link {
+      position: fixed;
+      top: 8px;
+      left: 8px;
+      z-index: 100;
+      padding: 10px 14px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+      text-decoration: none;
+      transform: translateY(-160%);
+    }
+    .skip-link:focus { transform: translateY(0); }
+    .shell { width: calc(100% - 48px); max-width: 1440px; margin-inline: auto; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 24px;
+      min-height: 76px;
+      position: relative;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      justify-self: start;
+      color: var(--text);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .brand-mark { width: 27px; height: 27px; flex: 0 0 auto; color: var(--accent); }
+    .nav { display: flex; align-items: center; justify-content: center; gap: 28px; }
+    .nav a {
+      padding: 12px 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: color 180ms ease;
+    }
+    .nav a:hover { color: var(--accent); }
+    .top-actions { display: flex; align-items: center; justify-self: end; gap: 10px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 11px 18px;
+      border: 1px solid var(--accent);
+      border-radius: 3px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+      line-height: 1.2;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+    }
+    .button:hover { background: var(--text); border-color: var(--text); color: var(--bg); }
+    .button-secondary { background: transparent; border-color: var(--line-strong); color: var(--text); }
+    .button-secondary:hover { background: transparent; border-color: var(--accent); color: var(--accent); }
+    .button-small { min-height: 44px; padding: 10px 14px; font-size: 0.82rem; }
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 8px 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: 3px;
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .menu-icon { display: grid; gap: 3px; width: 17px; }
+    .menu-icon span { display: block; height: 2px; background: currentColor; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      align-items: center;
+      gap: 64px;
+      padding-block: 76px 68px;
+    }
+    .eyebrow, .section-kicker, .card-number {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      max-width: 620px;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.6rem, 6vw, 5.4rem);
+      font-weight: 400;
+      letter-spacing: -0.065em;
+      line-height: 0.98;
+    }
+    .hero h1 em { color: var(--accent); font-weight: 400; }
+    .hero-copy { max-width: 34rem; margin: 26px 0 0; color: var(--muted); font-size: 1.08rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .hero-note { margin: 18px 0 0; color: var(--muted); font-size: 0.78rem; }
+
+    .chart-card {
+      min-width: 0;
+      margin: 0;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--surface);
+    }
+    .chart-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+    .chart-head .eyebrow { margin-bottom: 5px; }
+    .chart-head h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 1.3rem; font-weight: 400; }
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex: 0 0 auto;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .live-badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--online); }
+    .chart-meta { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .chart-meta strong { font-family: Georgia, "Times New Roman", serif; font-size: 1.65rem; font-weight: 400; }
+    .chart-meta span { color: var(--muted); font-size: 0.78rem; }
+    .chart-wrap { position: relative; margin-top: 8px; }
+    #hourly-chart { width: 100%; height: auto; }
+    .chart-grid { stroke: var(--line); stroke-width: 1; }
+    .chart-axis {
+      fill: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 13px;
+    }
+    .chart-line { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .chart-point {
+      fill: var(--surface);
+      stroke: var(--accent);
+      stroke-width: 2;
+      cursor: pointer;
+      transition: fill 140ms ease, stroke 140ms ease;
+    }
+    .chart-point:hover, .chart-point:focus { fill: var(--accent); stroke: var(--focus); stroke-width: 4; outline: none; }
+    .chart-tooltip {
+      position: absolute;
+      z-index: 2;
+      padding: 7px 10px;
+      border: 1px solid var(--accent);
+      border-radius: 3px;
+      background: var(--text);
+      color: var(--bg);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1.2;
+      pointer-events: none;
+      white-space: nowrap;
+      transform: translate(-50%, calc(-100% - 10px));
+    }
+    .chart-tooltip.below { transform: translate(-50%, 10px); }
+    .chart-card figcaption { margin-top: 8px; color: var(--muted); font-size: 0.76rem; }
+
+    .stats-section { padding-block: 28px 76px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 24px; }
+    .section-heading .section-kicker { margin-bottom: 7px; }
+    .section-heading h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 2rem; font-weight: 400; letter-spacing: -0.035em; line-height: 1.1; }
+    .section-heading > p { max-width: 370px; margin: 0; color: var(--muted); font-size: 0.88rem; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .stat-card { min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); }
+    .stat-label { margin: 0 0 16px; color: var(--muted); font-size: 0.8rem; }
+    .stat-number { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 2.65rem; font-variant-numeric: tabular-nums; letter-spacing: -0.055em; line-height: 1; white-space: nowrap; }
+    .stat-unit { color: var(--muted); font-family: "Avenir Next", "Trebuchet MS", sans-serif; font-size: 0.85rem; letter-spacing: 0; }
+    .stat-meter { height: 4px; margin-top: 22px; overflow: hidden; background: var(--line); }
+    .stat-meter span { display: block; width: var(--meter); height: 100%; background: var(--accent); }
+    .stat-note { margin: 10px 0 0; color: var(--muted); font-size: 0.74rem; }
+
+    .sites-section { padding-block: 20px 84px; }
+    .table-wrap { border: 1px solid var(--line); border-radius: 4px; background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    th, td { min-width: 0; padding: 16px 18px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+    tbody tr:last-child td { border-bottom: 0; }
+    thead th { background: var(--surface-raised); color: var(--muted); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    th:nth-child(1), td:nth-child(1) { width: 34%; }
+    th:nth-child(2), td:nth-child(2) { width: 24%; }
+    th:nth-child(3), td:nth-child(3) { width: 22%; }
+    th:nth-child(4), td:nth-child(4) { width: 20%; }
+    .sort-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      max-width: 100%;
+      min-width: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+      letter-spacing: inherit;
+      text-align: left;
+      text-transform: inherit;
+      cursor: pointer;
+    }
+    .sort-button:hover { color: var(--accent); }
+    .sort-icon { flex: 0 0 auto; font-size: 0.95em; }
+    tbody tr { transition: background-color 160ms ease; }
+    tbody tr:hover { background: var(--surface-raised); }
+    tbody td { font-size: 0.9rem; overflow-wrap: anywhere; }
+    .site-name { font-weight: 700; }
+    .status { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+    .status-dot { width: 9px; height: 9px; flex: 0 0 auto; border-radius: 50%; background: var(--offline); }
+    .status-online .status-dot { background: var(--online); }
+    .status-degraded .status-dot { background: var(--warning); }
+    .status-offline .status-dot { background: var(--offline); }
+    .power { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .last-seen { color: var(--muted); }
+
+    .field-notes { padding-block: 12px 84px; }
+    .image-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .image-card { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); }
+    .illustration-frame { aspect-ratio: 16 / 9; width: 100%; background: var(--illus-sky); }
+    .illustration-frame svg { width: 100%; height: 100%; }
+    .card-copy { padding: 20px; }
+    .card-number { margin-bottom: 9px; font-size: 0.66rem; }
+    .card-copy h3 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 1.35rem; font-weight: 400; letter-spacing: -0.025em; }
+    .card-copy p:last-child { margin: 10px 0 0; color: var(--muted); font-size: 0.86rem; }
+
+    .footer { padding-block: 48px 28px; border-top: 1px solid var(--line); background: var(--surface); }
+    .footer-top { display: flex; align-items: end; justify-content: space-between; gap: 28px; }
+    .footer h2 { max-width: 540px; margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 2.15rem; font-weight: 400; letter-spacing: -0.04em; line-height: 1.1; }
+    .footer-copy { max-width: 520px; margin: 14px 0 0; color: var(--muted); font-size: 0.9rem; }
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 10px 14px;
+      border: 1px solid var(--line-strong);
+      border-radius: 3px;
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 180ms ease, color 180ms ease;
+    }
+    .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+    .theme-dot { width: 10px; height: 10px; border: 2px solid currentColor; border-radius: 50%; }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-top: 38px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.78rem; }
+    .footer-bottom p { margin: 0; }
+    .footer-bottom a { text-decoration: none; }
+    .footer-bottom a:hover { color: var(--accent); }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; gap: 38px; padding-block: 54px; }
+      .hero-copy { max-width: 42rem; }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .image-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .image-card:last-child { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 699px) {
+      .shell { width: calc(100% - 32px); }
+      .topbar-inner { grid-template-columns: 1fr auto; gap: 8px; min-height: 66px; padding-block: 10px; }
+      .brand { font-size: 1.18rem; }
+      .brand-mark { width: 23px; height: 23px; }
+      .top-actions { gap: 8px; }
+      .menu-toggle { display: inline-flex; }
+      .nav {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 16px 16px;
+        border-bottom: 1px solid var(--line);
+        background: var(--surface);
+      }
+      .nav.is-open { display: flex; }
+      .nav a { padding: 12px 2px; border-bottom: 1px solid var(--line); }
+      .nav a:last-child { border-bottom: 0; }
+      .button-small { padding-inline: 10px; font-size: 0.76rem; }
+      .hero { padding-block: 44px; }
+      .hero h1 { font-size: clamp(2.6rem, 12vw, 4.5rem); }
+      .hero-copy { margin-top: 20px; font-size: 1rem; }
+      .hero-actions { margin-top: 24px; }
+      .chart-card { padding: 16px; }
+      .chart-meta { margin-top: 14px; }
+      .section-heading { align-items: flex-start; flex-direction: column; gap: 10px; }
+      .section-heading > p { max-width: 100%; }
+      .stats-section { padding-bottom: 56px; }
+      .sites-section, .field-notes { padding-bottom: 60px; }
+      th, td { padding: 12px 8px; }
+      thead th { font-size: 0.62rem; letter-spacing: 0.04em; }
+      tbody td { font-size: 0.76rem; }
+      .status { gap: 5px; }
+      .status-dot { width: 8px; height: 8px; }
+      .image-grid { grid-template-columns: 1fr; }
+      .image-card:last-child { grid-column: auto; }
+      .footer-top { align-items: flex-start; flex-direction: column; }
+      .footer h2 { font-size: 1.85rem; }
+    }
+
+    @media (max-width: 420px) {
+      .brand { gap: 6px; font-size: 1.05rem; }
+      .brand-mark { width: 21px; height: 21px; }
+      .button-small { padding: 8px; font-size: 0.7rem; }
+      .menu-toggle { padding: 8px; }
+      .menu-label { display: none; }
+      .hero h1 { font-size: 2.65rem; }
+      .hero-actions .button { padding-inline: 12px; font-size: 0.82rem; }
+      .stats-grid { grid-template-columns: 1fr; }
+      .stat-card { padding: 17px; }
+      .stat-number { font-size: 2.35rem; }
+      th, td { padding: 10px 5px; }
+      thead th { font-size: 0.57rem; }
+      tbody td { font-size: 0.69rem; }
+      .sort-button { gap: 3px; }
+      .status { gap: 4px; }
+      .footer-bottom { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="topbar-inner shell">
+      <a class="brand" href="#top" aria-label="Tidewatch home">
+        <svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true">
+          <rect x="1" y="1" width="26" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M5 10.5c3-3 6-3 9 0s6 3 9 0M5 17.5c3-3 6-3 9 0s6 3 9 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span>Tidewatch</span>
+      </a>
+
+      <nav class="nav" id="site-nav" aria-label="Primary">
+        <a href="#overview">Overview</a>
+        <a href="#sites">Live sites</a>
+        <a href="#field-notes">Field notes</a>
+      </nav>
+
+      <div class="top-actions">
+        <a class="button button-small" href="#access">Request access</a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation menu">
+          <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="menu-label">Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero shell" id="overview" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">Live energy operations</p>
+        <h1 id="hero-title">Live power.<br><em>Clear signal.</em></h1>
+        <p class="hero-copy">Tidewatch brings power, status, and last-seen readings from every energy site into one dependable view.</p>
+        <div class="hero-actions">
+          <a class="button" href="#access">Request access</a>
+          <a class="button button-secondary" href="#sites">View live sites</a>
+        </div>
+        <p class="hero-note">Private preview · Readings refresh every 30 seconds</p>
+      </div>
+
+      <figure class="chart-card" aria-labelledby="chart-title">
+        <div class="chart-head">
+          <div>
+            <p class="eyebrow">Network output</p>
+            <h2 id="chart-title">24-hour load</h2>
+          </div>
+          <span class="live-badge">Live</span>
+        </div>
+        <div class="chart-meta"><strong>1.84 MW peak</strong><span>24 hourly readings</span></div>
+        <div class="chart-wrap">
+          <svg id="hourly-chart" viewBox="0 0 640 320" role="group" aria-labelledby="chart-svg-title chart-svg-desc">
+            <title id="chart-svg-title">Twenty-four hourly network output readings</title>
+            <desc id="chart-svg-desc">A line chart showing network output in kilowatts from midnight to 23:00. Each point can be hovered or focused for its value.</desc>
+          </svg>
+          <div class="chart-tooltip" id="chart-tooltip" role="tooltip" aria-live="polite" hidden></div>
+        </div>
+        <figcaption>Hover or focus a point for the hourly reading.</figcaption>
+      </figure>
+    </section>
+
+    <section class="stats-section shell" id="network" aria-labelledby="stats-title">
+      <div class="section-heading">
+        <div><p class="section-kicker">Network pulse</p><h2 id="stats-title">Today at a glance</h2></div>
+        <p>A compact view of the signals our operations team checks first.</p>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card">
+          <p class="stat-label">Sites reporting</p>
+          <p class="stat-number"><span class="count" data-target="24" data-decimals="0">24</span><span class="stat-unit"> / 26</span></p>
+          <div class="stat-meter" aria-hidden="true"><span style="--meter: 92%"></span></div>
+          <p class="stat-note">Two sites in maintenance</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-label">Power now</p>
+          <p class="stat-number"><span class="count" data-target="1.84" data-decimals="2">1.84</span><span class="stat-unit"> MW</span></p>
+          <div class="stat-meter" aria-hidden="true"><span style="--meter: 92%"></span></div>
+          <p class="stat-note">Across the active fleet</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-label">Renewable share</p>
+          <p class="stat-number"><span class="count" data-target="78" data-decimals="0">78</span><span class="stat-unit"> %</span></p>
+          <div class="stat-meter" aria-hidden="true"><span style="--meter: 78%"></span></div>
+          <p class="stat-note">Wind, solar, and hydro</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-label">Median latency</p>
+          <p class="stat-number"><span class="count" data-target="42" data-decimals="0">42</span><span class="stat-unit"> ms</span></p>
+          <div class="stat-meter" aria-hidden="true"><span style="--meter: 42%"></span></div>
+          <p class="stat-note">Within the healthy range</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="sites-section shell" id="sites" aria-labelledby="sites-title">
+      <div class="section-heading">
+        <div><p class="section-kicker">Site roster</p><h2 id="sites-title">Live readings</h2></div>
+        <p>Select a column heading to sort. Select it again to reverse the order.</p>
+      </div>
+      <div class="table-wrap">
+        <table id="sites-table">
+          <caption class="sr-only">Live status and power readings for six energy sites</caption>
+          <thead>
+            <tr>
+              <th scope="col"><button class="sort-button" type="button" data-key="site">Site <span class="sort-icon" aria-hidden="true">↕</span></button></th>
+              <th scope="col"><button class="sort-button" type="button" data-key="status">Status <span class="sort-icon" aria-hidden="true">↕</span></button></th>
+              <th scope="col"><button class="sort-button" type="button" data-key="power">Power (kW) <span class="sort-icon" aria-hidden="true">↕</span></button></th>
+              <th scope="col"><button class="sort-button" type="button" data-key="seen">Last seen <span class="sort-icon" aria-hidden="true">↕</span></button></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-site="North Sea Array" data-status="Online" data-power="842.6" data-seen="0">
+              <td class="site-name">North Sea Array</td>
+              <td><span class="status status-online"><span class="status-dot" aria-hidden="true"></span>Online</span></td>
+              <td class="power">842.6</td><td class="last-seen">Just now</td>
+            </tr>
+            <tr data-site="Cairn Wind Farm" data-status="Online" data-power="516.2" data-seen="0.3">
+              <td class="site-name">Cairn Wind Farm</td>
+              <td><span class="status status-online"><span class="status-dot" aria-hidden="true"></span>Online</span></td>
+              <td class="power">516.2</td><td class="last-seen">18 sec ago</td>
+            </tr>
+            <tr data-site="Helios Rooftop" data-status="Degraded" data-power="184.0" data-seen="1">
+              <td class="site-name">Helios Rooftop</td>
+              <td><span class="status status-degraded"><span class="status-dot" aria-hidden="true"></span>Degraded</span></td>
+              <td class="power">184.0</td><td class="last-seen">1 min ago</td>
+            </tr>
+            <tr data-site="Baltic Battery" data-status="Online" data-power="126.8" data-seen="2">
+              <td class="site-name">Baltic Battery</td>
+              <td><span class="status status-online"><span class="status-dot" aria-hidden="true"></span>Online</span></td>
+              <td class="power">126.8</td><td class="last-seen">2 min ago</td>
+            </tr>
+            <tr data-site="Mistral Hydro" data-status="Offline" data-power="0.0" data-seen="6">
+              <td class="site-name">Mistral Hydro</td>
+              <td><span class="status status-offline"><span class="status-dot" aria-hidden="true"></span>Offline</span></td>
+              <td class="power">0.0</td><td class="last-seen">6 min ago</td>
+            </tr>
+            <tr data-site="Kestrel Solar" data-status="Online" data-power="298.4" data-seen="0.73">
+              <td class="site-name">Kestrel Solar</td>
+              <td><span class="status status-online"><span class="status-dot" aria-hidden="true"></span>Online</span></td>
+              <td class="power">298.4</td><td class="last-seen">44 sec ago</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="field-notes shell" id="field-notes" aria-labelledby="field-title">
+      <div class="section-heading">
+        <div><p class="section-kicker">Field notes</p><h2 id="field-title">Built for the places that make power</h2></div>
+        <p>One view for the assets, conditions, and storage that keep the network moving.</p>
+      </div>
+      <div class="image-grid">
+        <article class="image-card">
+          <div class="illustration-frame">
+            <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="wind-title wind-desc">
+              <title id="wind-title">Wind turbines on a coastal site</title>
+              <desc id="wind-desc">Geometric wind turbines above rolling terrain and a low sun.</desc>
+              <rect width="640" height="360" fill="var(--illus-sky)"/>
+              <circle cx="510" cy="78" r="34" fill="var(--accent)"/>
+              <path d="M0 278c100-42 180-35 268 4s180 37 372-20v98H0Z" fill="var(--illus-ground)"/>
+              <path d="M0 318c130-30 230-18 340 12s190 22 300-8v38H0Z" fill="var(--illus-line)" opacity=".35"/>
+              <g fill="none" stroke="var(--text)" stroke-width="7" stroke-linecap="round">
+                <path d="M190 278V112M190 112l-67-42M190 112l69-39M190 112V38"/>
+                <path d="M382 278V164M382 164l-48-30M382 164l50-28M382 164v-48" stroke-width="5"/>
+              </g>
+              <g fill="var(--accent)">
+                <circle cx="190" cy="112" r="10"/><circle cx="382" cy="164" r="8"/>
+              </g>
+              <path d="M82 278h474" stroke="var(--illus-line)" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="card-copy">
+            <p class="card-number">01 / Wind</p>
+            <h3>See the gust before it becomes a problem.</h3>
+            <p>Compare output across every turbine and catch a falling site early.</p>
+          </div>
+        </article>
+
+        <article class="image-card">
+          <div class="illustration-frame">
+            <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="solar-title solar-desc">
+              <title id="solar-title">A solar array under a clear sky</title>
+              <desc id="solar-desc">Rows of solar panels with a circular sun and geometric sky.</desc>
+              <rect width="640" height="360" fill="var(--illus-sky)"/>
+              <circle cx="112" cy="78" r="30" fill="var(--accent)"/>
+              <path d="M0 264 640 206v154H0Z" fill="var(--illus-ground)"/>
+              <g stroke="var(--text)" stroke-width="5" stroke-linejoin="round">
+                <path d="m166 190 196-28 70 92-202 32Z" fill="var(--illus-line)"/>
+                <path d="m390 174 154-20 52 76-158 25Z" fill="var(--illus-line)"/>
+                <path d="m226 302-18 38M390 286l-8 42M510 254l14 42" fill="none"/>
+              </g>
+              <g stroke="var(--illus-sky)" stroke-width="3" opacity=".9">
+                <path d="m214 181 70 94M264 176l70 94M314 171l70 94M166 224l202-30M184 250l202-30"/>
+                <path d="m430 169 52 78M474 164l52 78M404 208l158-22M420 232l158-22"/>
+              </g>
+            </svg>
+          </div>
+          <div class="card-copy">
+            <p class="card-number">02 / Solar</p>
+            <h3>Daylight, measured site by site.</h3>
+            <p>Spot soiling, shading, and unexpected dips without leaving your desk.</p>
+          </div>
+        </article>
+
+        <article class="image-card">
+          <div class="illustration-frame">
+            <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="storage-title storage-desc">
+              <title id="storage-title">A battery storage unit</title>
+              <desc id="storage-desc">A geometric battery with charged cells and a small charge indicator.</desc>
+              <rect width="640" height="360" fill="var(--illus-sky)"/>
+              <path d="M0 292h640v68H0Z" fill="var(--illus-ground)"/>
+              <path d="M160 92h292v174H160Z" fill="none" stroke="var(--text)" stroke-width="8" stroke-linejoin="round"/>
+              <path d="M452 148h28v62h-28" fill="none" stroke="var(--text)" stroke-width="8"/>
+              <g fill="var(--accent)">
+                <rect x="190" y="122" width="52" height="114" rx="3"/>
+                <rect x="254" y="122" width="52" height="114" rx="3"/>
+                <rect x="318" y="122" width="52" height="114" rx="3" opacity=".55"/>
+              </g>
+              <path d="M102 292h436" stroke="var(--illus-line)" stroke-width="4" stroke-linecap="round"/>
+              <path d="m102 62 20 20-20 20M538 62l-20 20 20 20" fill="none" stroke="var(--illus-line)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="card-copy">
+            <p class="card-number">03 / Storage</p>
+            <h3>Know what is charging, holding, and ready.</h3>
+            <p>Track battery power and availability alongside your generation assets.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="access">
+    <div class="footer-inner shell">
+      <div class="footer-top">
+        <div>
+          <p class="section-kicker">Access</p>
+          <h2>Bring your sites into focus.</h2>
+          <p class="footer-copy">Tidewatch is in private preview. Request access to connect your first site and see live readings within your team.</p>
+        </div>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to light theme">
+          <span class="theme-dot" aria-hidden="true"></span><span id="theme-label">Light theme</span>
+        </button>
+      </div>
+      <div class="footer-bottom">
+        <p>Tidewatch · Energy clarity, as it happens.</p>
+        <p>Readings shown are sample data · © 2026</p>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const mobileQuery = window.matchMedia('(max-width: 699px)');
+      const onMediaChange = (query, callback) => {
+        if (query.addEventListener) query.addEventListener('change', callback);
+        else query.addListener(callback);
+      };
+
+      // Theme choice is applied through the root CSS variables.
+      const themeToggle = document.getElementById('theme-toggle');
+      const themeLabel = document.getElementById('theme-label');
+      const setTheme = (theme) => {
+        const isLight = theme === 'light';
+        root.dataset.theme = isLight ? 'light' : 'dark';
+        themeToggle.setAttribute('aria-pressed', String(isLight));
+        themeToggle.setAttribute('aria-label', isLight ? 'Switch to dark theme' : 'Switch to light theme');
+        themeLabel.textContent = isLight ? 'Dark theme' : 'Light theme';
+      };
+      themeToggle.addEventListener('click', () => setTheme(root.dataset.theme === 'light' ? 'dark' : 'light'));
+      setTheme('dark');
+
+      // The navigation becomes a labelled disclosure panel below 700px.
+      const menuButton = document.getElementById('menu-toggle');
+      const nav = document.getElementById('site-nav');
+      const setMenu = (open) => {
+        nav.classList.toggle('is-open', open);
+        menuButton.setAttribute('aria-expanded', String(open));
+        menuButton.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+        if (mobileQuery.matches) nav.setAttribute('aria-hidden', String(!open));
+        else nav.removeAttribute('aria-hidden');
+      };
+      menuButton.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')));
+      nav.addEventListener('click', (event) => {
+        if (mobileQuery.matches && event.target.closest('a')) setMenu(false);
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && mobileQuery.matches && nav.classList.contains('is-open')) {
+          setMenu(false);
+          menuButton.focus();
+        }
+      });
+      document.addEventListener('click', (event) => {
+        if (mobileQuery.matches && nav.classList.contains('is-open') && !event.target.closest('#site-nav') && !event.target.closest('#menu-toggle')) setMenu(false);
+      });
+      onMediaChange(mobileQuery, () => setMenu(false));
+      setMenu(false);
+
+      // Generate the 24-point SVG chart and its keyboard-accessible tooltip.
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const chart = document.getElementById('hourly-chart');
+      const chartContent = document.createElementNS(svgNS, 'g');
+      const tooltip = document.getElementById('chart-tooltip');
+      const values = [920, 860, 810, 780, 760, 790, 940, 1120, 1320, 1480, 1600, 1720, 1840, 1780, 1690, 1580, 1510, 1450, 1380, 1280, 1190, 1100, 1020, 960];
+      const width = 640;
+      const height = 320;
+      const margin = { left: 48, right: 18, top: 22, bottom: 42 };
+      const maxValue = 2000;
+      const x = (index) => margin.left + (index / (values.length - 1)) * (width - margin.left - margin.right);
+      const y = (value) => margin.top + (1 - value / maxValue) * (height - margin.top - margin.bottom);
+      const makeSvg = (name, attributes, text) => {
+        const element = document.createElementNS(svgNS, name);
+        Object.entries(attributes || {}).forEach(([key, value]) => element.setAttribute(key, value));
+        if (text !== undefined) element.textContent = text;
+        return element;
+      };
+      const hideTooltip = () => { tooltip.hidden = true; };
+      const showTooltip = (point) => {
+        const pointX = Number(point.dataset.x);
+        const pointY = Number(point.dataset.y);
+        tooltip.textContent = `${point.dataset.hour} · ${Number(point.dataset.value).toLocaleString('en-US')} kW`;
+        tooltip.style.left = `${Math.max(12, Math.min(88, (pointX / width) * 100))}%`;
+        tooltip.style.top = `${(pointY / height) * 100}%`;
+        tooltip.classList.toggle('below', pointY < 60);
+        tooltip.hidden = false;
+      };
+
+      [0, 500, 1000, 1500, 2000].forEach((value) => {
+        chartContent.appendChild(makeSvg('line', { x1: margin.left, x2: width - margin.right, y1: y(value), y2: y(value), class: 'chart-grid' }));
+        chartContent.appendChild(makeSvg('text', { x: margin.left - 10, y: y(value) + 4, 'text-anchor': 'end', class: 'chart-axis' }, value === 0 ? '0' : `${value / 1000}k`));
+      });
+      [0, 6, 12, 18, 23].forEach((index) => {
+        chartContent.appendChild(makeSvg('text', { x: x(index), y: height - 12, 'text-anchor': index === 0 ? 'start' : index === 23 ? 'end' : 'middle', class: 'chart-axis' }, `${String(index).padStart(2, '0')}:00`));
+      });
+      const pathData = values.map((value, index) => `${index ? 'L' : 'M'}${x(index).toFixed(2)},${y(value).toFixed(2)}`).join(' ');
+      chartContent.appendChild(makeSvg('path', { d: pathData, class: 'chart-line' }));
+      values.forEach((value, index) => {
+        const hour = `${String(index).padStart(2, '0')}:00`;
+        const point = makeSvg('circle', {
+          cx: x(index), cy: y(value), r: 5, class: 'chart-point', tabindex: '0', focusable: 'true', role: 'img',
+          'aria-label': `${hour}, ${value.toLocaleString('en-US')} kilowatts`
+        });
+        point.dataset.value = value;
+        point.dataset.hour = hour;
+        point.dataset.x = x(index);
+        point.dataset.y = y(value);
+        point.addEventListener('mouseenter', () => showTooltip(point));
+        point.addEventListener('focus', () => showTooltip(point));
+        point.addEventListener('click', () => showTooltip(point));
+        point.addEventListener('mouseleave', hideTooltip);
+        point.addEventListener('blur', hideTooltip);
+        chartContent.appendChild(point);
+      });
+      chart.appendChild(chartContent);
+
+      // Count each stat once, only when it enters the viewport.
+      const counters = Array.from(document.querySelectorAll('.count'));
+      const decimalsFor = (node) => Number(node.dataset.decimals || 0);
+      const formatCount = (value, decimals) => decimals ? value.toFixed(decimals) : Math.round(value).toLocaleString('en-US');
+      const setFinal = (node) => { node.textContent = formatCount(Number(node.dataset.target), decimalsFor(node)); };
+      const animateCount = (node) => {
+        if (node.dataset.counted) return;
+        node.dataset.counted = 'true';
+        const target = Number(node.dataset.target);
+        const decimals = decimalsFor(node);
+        const start = performance.now();
+        const duration = 900;
+        const frame = (now) => {
+          if (motionQuery.matches) { setFinal(node); return; }
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          node.textContent = formatCount(target * eased, decimals);
+          if (progress < 1) requestAnimationFrame(frame);
+          else setFinal(node);
+        };
+        requestAnimationFrame(frame);
+      };
+      if (motionQuery.matches || !('IntersectionObserver' in window)) {
+        counters.forEach(setFinal);
+      } else {
+        counters.forEach((node) => { node.textContent = formatCount(0, decimalsFor(node)); });
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              animateCount(entry.target);
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.35 });
+        counters.forEach((node) => observer.observe(node));
+      }
+      onMediaChange(motionQuery, (event) => {
+        if (event.matches) counters.forEach((node) => { node.dataset.counted = 'true'; setFinal(node); });
+      });
+
+      // Native header buttons provide keyboard sorting and aria-sort state.
+      const table = document.getElementById('sites-table');
+      const tbody = table.tBodies[0];
+      const sortButtons = Array.from(table.querySelectorAll('.sort-button'));
+      let activeKey = null;
+      let direction = 1;
+      const sortTable = (key) => {
+        if (activeKey === key) direction *= -1;
+        else { activeKey = key; direction = 1; }
+        const rows = Array.from(tbody.rows);
+        rows.sort((a, b) => {
+          let comparison;
+          if (key === 'power' || key === 'seen') comparison = Number(a.dataset[key]) - Number(b.dataset[key]);
+          else comparison = a.dataset[key].localeCompare(b.dataset[key]);
+          return comparison * direction || a.dataset.site.localeCompare(b.dataset.site);
+        });
+        rows.forEach((row) => tbody.appendChild(row));
+        sortButtons.forEach((button) => {
+          const isActive = button.dataset.key === key;
+          button.closest('th').setAttribute('aria-sort', isActive ? (direction === 1 ? 'ascending' : 'descending') : 'none');
+          button.querySelector('.sort-icon').textContent = isActive ? (direction === 1 ? '↑' : '↓') : '↕';
+        });
+      };
+      sortButtons.forEach((button) => button.addEventListener('click', () => sortTable(button.dataset.key)));
+    })();
+  </script>
+</body>
+</html>
